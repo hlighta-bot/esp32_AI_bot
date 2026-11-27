@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:58:11.521",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 138604,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.33,
+ "pcm_bytes": 138560,
+ "declared_bytes": 138560,
+ "asr_text": "我出来打的,给我吧"
+}

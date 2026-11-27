@@ -252,7 +252,7 @@ tts = TTSEngine(
 默认：
 
 ```text
-Voice = zh-CN-XiaoxiaoNeural
+Voice = zh-CN-YunxiaNeural
 Rate  = -10%
 Pitch = -1Hz
 ```

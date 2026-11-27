@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:25:21.473",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63609,
+ "wav_bytes": 75572,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.36,
+ "pcm_bytes": 75528,
+ "declared_bytes": 75528,
+ "asr_text": "不要帶你到二十縱空本代以及全移序"
+}

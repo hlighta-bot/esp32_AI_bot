@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:27:25.000",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63609,
+ "wav_bytes": 181826,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.68,
+ "pcm_bytes": 181782,
+ "declared_bytes": 181782,
+ "asr_text": "( 無所謂 投足道其 而竟然道 很多人 還著真而逼為此 落標與為自美嘛 )( 自從在軍 又到之中 )"
+}

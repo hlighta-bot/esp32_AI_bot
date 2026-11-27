@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:23:44.936",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 59015,
+ "wav_bytes": 11926,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.37,
+ "pcm_bytes": 11882,
+ "declared_bytes": 11882,
+ "asr_text": "( 最後一集 )"
+}

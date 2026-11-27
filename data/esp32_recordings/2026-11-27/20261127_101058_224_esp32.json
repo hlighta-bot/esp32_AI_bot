@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T10:10:58.224",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 347244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 10.85,
+ "pcm_bytes": 347200,
+ "declared_bytes": 347200,
+ "asr_text": "我會說的,但我會想到某些人的確認"
+}

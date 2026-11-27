@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T11:56:57.361",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53473,
+ "wav_bytes": 267244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 8.35,
+ "pcm_bytes": 267200,
+ "declared_bytes": 267200,
+ "asr_text": "在竞争视频着大线还摆得太在时突然暗神门门抽到人随后一队后偏烈与自准演出"
+}

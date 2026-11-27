@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:05:00.840",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 242156,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 7.57,
+ "pcm_bytes": 242112,
+ "declared_bytes": 242112,
+ "asr_text": "那些那些,我以为是那个,那个,那个,那个,放的"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T16:50:49.935",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 111980,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.5,
+ "pcm_bytes": 111936,
+ "declared_bytes": 111936,
+ "asr_text": "今天是星期四晚上我要去杀龙"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:05:11.415",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63634,
+ "wav_bytes": 154604,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.83,
+ "pcm_bytes": 154560,
+ "declared_bytes": 154560,
+ "asr_text": "水干水,我没在家吃,我没有啊"
+}

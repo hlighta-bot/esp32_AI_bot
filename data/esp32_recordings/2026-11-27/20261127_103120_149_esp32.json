@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T10:31:20.149",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 316780,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 9.9,
+ "pcm_bytes": 316736,
+ "declared_bytes": 316736,
+ "asr_text": "但我仍然不想到他"
+}

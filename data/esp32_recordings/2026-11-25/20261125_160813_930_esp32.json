@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:08:13.930",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 62444,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.95,
+ "pcm_bytes": 62400,
+ "declared_bytes": 62400,
+ "asr_text": "也是姐们说的但平常几乎"
+}

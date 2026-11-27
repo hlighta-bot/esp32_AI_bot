@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T08:44:35.099",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51991,
+ "wav_bytes": 57684,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.8,
+ "pcm_bytes": 57640,
+ "declared_bytes": 57640,
+ "asr_text": "电视博士弃打了看到"
+}

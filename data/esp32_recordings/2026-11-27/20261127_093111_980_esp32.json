@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:31:11.980",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 357356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 11.17,
+ "pcm_bytes": 357312,
+ "declared_bytes": 357312,
+ "asr_text": "(你不要拉你吧)(你不要拉我)(你不要拉我)(你不要拉我)(你不要拉我)"
+}

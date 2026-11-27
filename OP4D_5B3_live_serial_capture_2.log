@@ -1,0 +1,6 @@
+[mic] dma ok=2 timeout=113737 inv_state=153470 ovf=74143 non4=0 bad_ch=0 bad_sample=0 other=0 samples=96871424 dc=1305 pcm=30998856 fs_in=50000 step=204800
+[mic] obs rc=0x107 got=0 win_s=0 win_us=3449 upd=0 drop=143921 short=0 full=0 stale=3 qar=1 qms=296 clean=0 trend=0/0 rng=0 qent=1 qend=0 clp=none fs_raw=50000 fs_est=50000 fs_app=50000 src=nom
+[mic] dma ok=2 timeout=115013 inv_state=154495 ovf=74969 non4=0 bad_ch=0 bad_sample=0 other=0 samples=97254656 dc=1300 pcm=31121490 fs_in=50000 step=204800
+[mic] obs rc=0x103 got=1024 win_s=0 win_us=1596 upd=0 drop=144848 short=0 full=0 stale=1 qar=1 qms=298 clean=0 trend=0/0 rng=0 qent=1 qend=0 clp=none fs_raw=50000 fs_est=50000 fs_app=50000 src=nom
+[mic] dma ok=2 timeout=116287 inv_state=155524 ovf=75796 non4=0 bad_ch=0 bad_sample=0 other=0 samples=97639168 dc=1300 pcm=31244534 fs_in=50000 step=204800
+[mic] obs rc=0x107 got=0 win_s=0 win_us=3450 upd=0 drop=145774 short=0 full=0 stale=3 qar=1 qms=296 clean=0 trend=0/0 rng=0 qent=1 qend=0 clp=none fs_raw=50000 fs_est=50000 fs_app=50000 src=nom

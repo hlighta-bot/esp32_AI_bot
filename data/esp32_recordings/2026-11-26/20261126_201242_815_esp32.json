@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T20:12:42.815",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 64627,
+ "wav_bytes": 904044,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 28.25,
+ "pcm_bytes": 904000,
+ "declared_bytes": 904000,
+ "asr_text": "可以吗你说他们不都说什么什么塔边嘛你为什么什么什么"
+}

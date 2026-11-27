@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:30:46.848",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 306668,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 9.58,
+ "pcm_bytes": 306624,
+ "declared_bytes": 306624,
+ "asr_text": "(在那些出去的人晚上有很多人在這裡)(在這裡有很多地方)(我們也在這裡)"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:26:05.349",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63609,
+ "wav_bytes": 12670,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.39,
+ "pcm_bytes": 12626,
+ "declared_bytes": 12626,
+ "asr_text": "( 請問 請問 請問 請問 請問 請問"
+}

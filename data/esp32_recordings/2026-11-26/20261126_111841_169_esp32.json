@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T11:18:41.169",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53473,
+ "wav_bytes": 161644,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.05,
+ "pcm_bytes": 161600,
+ "declared_bytes": 161600,
+ "asr_text": "( 無法做到 沒辦法 沒辦法 沒辦法 沒辦法 沒辦法 沒辦法 沒辦法 沒辦法"
+}

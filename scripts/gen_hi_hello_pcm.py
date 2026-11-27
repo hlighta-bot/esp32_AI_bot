@@ -35,7 +35,7 @@ gen_hi_hello_pcm.py
     python scripts/gen_hi_hello_pcm.py
     # 可选参数：
     #   --text "你好！"        覆盖默认文本
-    #   --voice zh-CN-XiaoxiaoNeural
+    #   --voice zh-CN-YunxiaNeural
     #   --rate "-10%"
     #   --pitch "-1Hz"
     #   --out  <path>          覆盖默认输出路径
@@ -67,7 +67,7 @@ DEFAULT_OUTPUT = ASSETS_DIR / "hi_hello.h"
 # --------------------------------------------------------------------------
 
 DEFAULT_TEXT = "你好！"
-DEFAULT_VOICE = "zh-CN-XiaoxiaoNeural"
+DEFAULT_VOICE = "zh-CN-YunxiaNeural"
 DEFAULT_RATE = "-10%"
 DEFAULT_PITCH = "-1Hz"
 

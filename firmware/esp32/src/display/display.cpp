@@ -25,6 +25,8 @@
 #include "display.h"
 
 #include <Adafruit_ST7735.h>
+// OP-4D.6D：硬件 SPI 需要显式 SPI.begin() 做引脚重映射
+#include <SPI.h>
 
 // ============================================================
 // 硬件参数
@@ -44,7 +46,9 @@ static constexpr int Y_OFFSET = 8;
 // 设置 colstart=26, rowstart=1）
 #define LCD_ROTATION    1  // LANDSCAPE（160 宽 × 80 高）
 
-// SPI 时钟频率：Adafruit_ST7735::begin(freq) 参数单位为 kHz。
+// SPI 时钟频率：LCD_SPI_KHZ 保存 kHz 数值（宏值本身不变）。
+// 注意 Adafruit_SPITFT::setSPISpeed()/initSPI() 的频率参数单位是 Hz，
+// 因此实际下发时必须写成 LCD_SPI_KHZ * 1000（= 20000000 Hz）。
 #define LCD_SPI_KHZ     20000  // 20 MHz
 
 // 最小刷新间隔：两次实际重绘之间至少间隔这么多毫秒。
@@ -59,12 +63,20 @@ static constexpr uint32_t DISPLAY_MIN_REFRESH_MS = 120;
 // ============================================================
 // 内部对象
 //
-// Adafruit_ST7735 构造函数签名：
-//   Adafruit_ST7735(int8_t cs, int8_t dc, int8_t mosi, int8_t sclk, int8_t rst)
+// OP-4D.6D：由软件 SPI 改为硬件 SPI。
+//   改前：Adafruit_ST7735(cs, dc, mosi, sclk, rst) —— 5 参构造，
+//         内部 connection = TFT_SOFT_SPI，逐位软件翻转 GPIO。
+//   改后：Adafruit_ST7735(cs, dc, rst) —— 3 参构造，
+//         内部 connection = TFT_HARD_SPI，绑定全局 &SPI。
+//
+// 选用 3 参构造而非 Adafruit_ST7735(&SPI, cs, dc, rst) 的理由：
+//   两者绑定的是同一个全局 SPI 对象；3 参构造无需在 display.cpp
+//   传递 SPIClass 指针，与下方 SPI.begin(...) 重映射的全局 SPI
+//   天然是同一实体，改动面最小。
 // ============================================================
 
 static Adafruit_ST7735 g_tft = Adafruit_ST7735(
-    LCD_CS_GPIO, LCD_DC_GPIO, LCD_MOSI_GPIO, LCD_SCLK_GPIO, LCD_RST_GPIO
+    LCD_CS_GPIO, LCD_DC_GPIO, LCD_RST_GPIO
 );
 static bool g_displayReady = false;
 
@@ -199,7 +211,9 @@ static void doDraw(const char* state)
         return;
     }
 
-    g_tft.fillScreen(LCD_COLOR_BLACK);
+    // OP-4D.6D：此处原有的整屏 fillScreen 已删除。
+    // 整屏清除由 drawFace() 内首行的 fillScreen 唯一执行（见 :100），
+    // 原实现每帧清屏两次，属重复的全屏填充开销。
     drawFace(mapFaceForState(state));
     drawStateText(state);
 
@@ -242,10 +256,26 @@ void display_init()
     // 任何一步失败都不阻塞主程序；仅设置 g_displayReady = false
     g_displayReady = false;
 
+    // OP-4D.6D：硬件 SPI 引脚重映射，必须在 initR 之前完成。
+    //   SPI.begin(sck, miso, mosi, ss)
+    //   - SCK/MOSI/CS 沿用本模块既有宏（GPIO14 / GPIO13 / GPIO10），未改动引脚
+    //   - MISO 显式给空闲 GPIO21：ESP32-S3 的 FSPI 默认 MISO=GPIO13，
+    //     与本屏 MOSI(GPIO13) 冲突，必须显式指定未使用引脚。
+    //   注：Adafruit_SPITFT::initSPI() 内部会调用一次无参 hwspi._spi->begin()，
+    //   而 Arduino-ESP32 的 SPIClass::begin() 在 _spi 已初始化时立即 return，
+    //   因此这里先 begin 的引脚映射不会被随后的 initR 覆盖。
+    SPI.begin(LCD_SCLK_GPIO, 21, LCD_MOSI_GPIO, LCD_CS_GPIO);
+
     // initR 内部会调用 begin(freq) 完成 SPI 时钟设置与 ST7735S 时序初始化。
     // 使用 INITR_GREENTAB：自动配置 colstart=26, rowstart=1（160x80 tab）。
-    // 构造函数已绑定 cs/dc/mosi/sclk/rst GPIO，无需再显式 SPI.begin。
     g_tft.initR(INITR_GREENTAB);
+
+    // OP-4D.6D：让 LCD_SPI_KHZ 真正生效（库单位是 Hz）。
+    // 本库 Adafruit ST7735/ST7789 1.11.0 只有 initR(uint8_t options)，
+    // 不存在 initR(options, freq) 重载；initR 经 commonInit()->begin()
+    // 以 freq=0 进入，实际落在 ST77xx 的 SPI_DEFAULT_FREQ=32 MHz。
+    // 故改用公开接口 setSPISpeed(freq) 显式下发频率。
+    g_tft.setSPISpeed(LCD_SPI_KHZ * 1000);  // 20000 kHz -> 20,000,000 Hz
 
     g_tft.setRotation(LCD_ROTATION);
     g_tft.invertDisplay(true);
@@ -256,7 +286,8 @@ void display_init()
     g_pendingState = nullptr;
     g_lastRefreshMs = 0;
 
-    Serial.println("[display] ST7735S 160x80 ready @ 20 MHz");
+    Serial.printf("[display] ST7735S 160x80 ready @ %u kHz (hw SPI %u Hz)\n",
+                  (unsigned)LCD_SPI_KHZ, (unsigned)(LCD_SPI_KHZ * 1000));
 }
 
 void display_clear()

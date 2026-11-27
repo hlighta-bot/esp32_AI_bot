@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:19:38.630",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 114668,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.58,
+ "pcm_bytes": 114624,
+ "declared_bytes": 114624,
+ "asr_text": "把水都喝了我死了"
+}

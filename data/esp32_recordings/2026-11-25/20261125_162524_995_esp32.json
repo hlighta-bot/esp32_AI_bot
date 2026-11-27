@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:25:24.995",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 220342,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 6.88,
+ "pcm_bytes": 220298,
+ "declared_bytes": 220298,
+ "asr_text": "加油了,按個對阿教斯大臉"
+}

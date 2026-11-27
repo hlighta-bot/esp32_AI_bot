@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T10:37:57.386",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58140,
+ "wav_bytes": 75244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.35,
+ "pcm_bytes": 75200,
+ "declared_bytes": 75200,
+ "asr_text": "我再次再按個圖案"
+}

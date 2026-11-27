@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:24:11.774",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63609,
+ "wav_bytes": 76720,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.4,
+ "pcm_bytes": 76676,
+ "declared_bytes": 76676,
+ "asr_text": "我怕谁去游最后会议计"
+}

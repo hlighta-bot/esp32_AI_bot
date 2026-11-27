@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:10:22.022",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 48360,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.51,
+ "pcm_bytes": 48316,
+ "declared_bytes": 48316,
+ "asr_text": "你去帮我放飞"
+}

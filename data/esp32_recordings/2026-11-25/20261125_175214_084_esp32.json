@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T17:52:14.084",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 60052,
+ "wav_bytes": 50956,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.59,
+ "pcm_bytes": 50912,
+ "declared_bytes": 50912,
+ "asr_text": "我只是在撤开了给我撤的撤"
+}

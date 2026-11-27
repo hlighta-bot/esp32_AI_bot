@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:12:36.607",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 431980,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.5,
+ "pcm_bytes": 431936,
+ "declared_bytes": 431936,
+ "asr_text": "我只願了,別的願的,我從每天都往前往後,我教完你了"
+}

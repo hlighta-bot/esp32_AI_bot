@@ -1,0 +1,68 @@
+/*
+ * PURE ADC v2 —— 只读采样固件
+ * 特点：全程不做任何 pinMode / 上下拉切换，避免测量行为本身干扰被测引脚。
+ * 串口 921600，每约 1.2 秒输出一轮，含分桶直方图，便于识别"双峰=接触不良"。
+ */
+#include <Arduino.h>
+
+static const int N = 4000;
+static const int BUCKETS = 8;   // 每桶 512 counts
+
+struct Stat {
+  int mn, mx, zeroCnt, highCnt;
+  long sum;
+  int hist[BUCKETS];
+};
+
+static void measure(int pin, Stat &s) {
+  s.mn = 4095; s.mx = 0; s.zeroCnt = 0; s.highCnt = 0; s.sum = 0;
+  for (int i = 0; i < BUCKETS; i++) s.hist[i] = 0;
+  for (int i = 0; i < N; i++) {
+    int r = analogRead(pin);
+    s.sum += r;
+    if (r < s.mn) s.mn = r;
+    if (r > s.mx) s.mx = r;
+    if (r <= 2) s.zeroCnt++;
+    if (r >= 1000) s.highCnt++;
+    int b = r >> 9;
+    if (b >= BUCKETS) b = BUCKETS - 1;
+    s.hist[b]++;
+    delayMicroseconds(100);
+  }
+}
+
+static void report(const char *tag, int pin, Stat &s) {
+  float avg = (float)s.sum / (float)N;
+  float pz = 100.0f * s.zeroCnt / N;
+  float ph = 100.0f * s.highCnt / N;
+  Serial.printf("%s GPIO%d avg=%6.1f [%4d..%4d] span=%4d  ~0V=%5.1f%%  >1000=%5.1f%%\n",
+                tag, pin, avg, s.mn, s.mx, s.mx - s.mn, pz, ph);
+  Serial.print("     hist:");
+  for (int i = 0; i < BUCKETS; i++) {
+    float p = 100.0f * s.hist[i] / N;
+    Serial.printf(" %4.1f", p);
+  }
+  Serial.println();
+}
+
+void setup() {
+  Serial.begin(921600);
+  delay(500);
+  analogReadResolution(12);
+  analogSetAttenuation(ADC_11db);
+  Serial.println();
+  Serial.println("=== PURE ADC v2 (read-only, no pull-up/down) ===");
+  Serial.println("hist 8 buckets = 0-511 / 512-1023 / ... / 3584-4095 (unit %)");
+  Serial.println("双峰(桶0与桶2+都有量) = 接触不良; 全在桶0 = 硬接地; 全在桶4 = 悬空/1.65V");
+  Serial.println();
+}
+
+void loop() {
+  Stat s5, s1;
+  measure(5, s5);
+  measure(1, s1);
+  Serial.println("--------------------------------------------------------");
+  report("[OUT]", 5, s5);
+  report("[REF]", 1, s1);
+  delay(400);
+}

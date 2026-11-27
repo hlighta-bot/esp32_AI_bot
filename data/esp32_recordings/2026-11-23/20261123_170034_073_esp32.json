@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-23T17:00:34.073",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 50313,
+ "wav_bytes": 72236,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.26,
+ "pcm_bytes": 72192,
+ "declared_bytes": 72192,
+ "asr_text": "金融自己的眼睛"
+}

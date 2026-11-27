@@ -1,0 +1,98 @@
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[mic] dma ok=2 timeout=107793 inv_state=145481 ovf=70276 non4=0 bad_ch=0 bad_sample=0 other=0 samples=91842560 dc=1296 pcm=29389619 fs_in=50000 step=204800
+[mic] obs rc=0x103 got=4096 win_s=0 win_us=1603 upd=0 drop=136422 short=0 full=2 stale=2 qar=1 qms=298 clean=0 trend=0/0 rng=0 qent=1 qend=0 clp=none fs_raw=50000 fs_est=50000 fs_app=50000 src=nom
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic] dma ok=2 timeout=108167 inv_state=146061 ovf=70520 non4=0 bad_ch=0 bad_sample=0 other=0 samples=92239616 dc=1290 pcm=29516677 fs_in=50000 step=204800
+[mic] obs rc=0x103 got=1024 win_s=0 win_us=1595 upd=0 drop=136974 short=0 full=0 stale=1 qar=1 qms=298 clean=0 trend=0/0 rng=0 qent=1 qend=0 clp=none fs_raw=50000 fs_est=50000 fs_app=50000 src=nom
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[mic] dma ok=2 timeout=108523 inv_state=146623 ovf=70752 non4=0 bad_ch=0 bad_sample=0 other=0 samples=92627968 dc=1298 pcm=29640950 fs_in=50000 step=204800
+[mic] obs rc=0x103 got=4096 win_s=0 win_us=1599 upd=0 drop=137506 short=0 full=45 stale=2 qar=1 qms=298 clean=0 trend=0/0 rng=0 qent=1 qend=0 clp=none fs_raw=50000 fs_est=50000 fs_app=50000 src=nom
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[mic] dma ok=2 timeout=108919 inv_state=147197 ovf=71008 non4=0 bad_ch=0 bad_sample=0 other=0 samples=93002752 dc=1302 pcm=29760881 fs_in=50000 step=204800
+[mic] obs rc=0x103 got=4096 win_s=0 win_us=1597 upd=0 drop=138043 short=0 full=15 stale=2 qar=1 qms=298 clean=0 trend=0/0 rng=0 qent=1 qend=0 clp=none fs_raw=50000 fs_est=50000 fs_app=50000 src=nom
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected

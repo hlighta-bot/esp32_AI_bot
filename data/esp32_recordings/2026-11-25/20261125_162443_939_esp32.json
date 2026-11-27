@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:24:43.939",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 117364,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.67,
+ "pcm_bytes": 117320,
+ "declared_bytes": 117320,
+ "asr_text": "我穿了衣服"
+}

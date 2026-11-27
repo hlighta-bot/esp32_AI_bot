@@ -1,0 +1,71 @@
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=91 peak=518 dc=1306 thresh=400 endThresh=240 state=0
+[mic_diag] rms=89 peak=466 dc=1312 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=84 peak=522 dc=1313 thresh=400 endThresh=240 state=0
+[mic_diag] rms=81 peak=516 dc=1317 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=89 peak=420 dc=1306 thresh=400 endThresh=240 state=0
+[mic_diag] rms=60 peak=508 dc=1308 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=90 peak=524 dc=1310 thresh=400 endThresh=240 state=0
+[mic_diag] rms=77 peak=438 dc=1309 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=78 peak=452 dc=1318 thresh=400 endThresh=240 state=0
+[mic_diag] rms=61 peak=506 dc=1313 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=92 peak=532 dc=1307 thresh=400 endThresh=240 state=0
+[mic] dma ok=1 timeout=2412 inv_state=3539 ovf=3539 non4=0 bad_ch=0 bad_sample=0 other=0 samples=2337536 dc=1323
+[mic_diag] rms=113 peak=622 dc=1323 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=147 peak=470 dc=1338 thresh=400 endThresh=240 state=0
+[mic_diag] rms=65 peak=448 dc=1311 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=74 peak=452 dc=1309 thresh=400 endThresh=240 state=0
+[mic_diag] rms=60 peak=436 dc=1308 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=70 peak=512 dc=1305 thresh=400 endThresh=240 state=0
+[mic_diag] rms=67 peak=428 dc=1316 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=81 peak=516 dc=1339 thresh=400 endThresh=240 state=0
+[mic_diag] rms=66 peak=508 dc=1312 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=93 peak=504 dc=1308 thresh=400 endThresh=240 state=0
+[mic_diag] rms=74 peak=548 dc=1311 thresh=400 endThresh=240 state=0
+[NET] server disconnected
+[NET] reconnect in 3s
+[NET] connecting to server 192.168.0.4:8888
+[NET] server connected
+[mic_diag] rms=72 peak=568 dc=1308 thresh=400 endThresh=240 state=0
+[mic] dma ok=1 timeout=2743 inv_state=4092 ovf=4092 non4=0 bad_ch=0 bad_sample=0 other=0 samples=2728960 dc=1312

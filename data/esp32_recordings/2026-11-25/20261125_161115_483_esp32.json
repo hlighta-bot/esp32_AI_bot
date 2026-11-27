@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:11:15.483",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 117200,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.66,
+ "pcm_bytes": 117156,
+ "declared_bytes": 117156,
+ "asr_text": "就是这期给金车弊随吉利人都大几华吐了一会没有"
+}

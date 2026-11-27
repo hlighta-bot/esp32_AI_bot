@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:28:25.385",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.67,
+ "pcm_bytes": 437312,
+ "declared_bytes": 437312,
+ "asr_text": "AI行情系系整理工具每天收盤I幫你把四選股都復盤一遍A股港股眉股自動規則行情數據"
+}

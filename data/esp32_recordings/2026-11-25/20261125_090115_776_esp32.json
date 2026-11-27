@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T09:01:15.776",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51991,
+ "wav_bytes": 67232,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.1,
+ "pcm_bytes": 67188,
+ "declared_bytes": 67188,
+ "asr_text": "這個字是這個字的"
+}

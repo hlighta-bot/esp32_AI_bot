@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T17:53:37.538",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 60052,
+ "wav_bytes": 72044,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.25,
+ "pcm_bytes": 72000,
+ "declared_bytes": 72000,
+ "asr_text": "那怎么你还是立国上拿着"
+}

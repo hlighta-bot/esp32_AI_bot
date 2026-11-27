@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:46:35.731",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 94608,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.96,
+ "pcm_bytes": 94564,
+ "declared_bytes": 94564,
+ "asr_text": "毛病带点香歌也不过了我家毛病带不睡在心外"
+}

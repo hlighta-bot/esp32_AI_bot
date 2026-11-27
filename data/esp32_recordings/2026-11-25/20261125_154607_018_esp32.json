@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:46:07.018",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 54760,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.71,
+ "pcm_bytes": 54716,
+ "declared_bytes": 54716,
+ "asr_text": "在響車手背中翻那個程度"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T08:43:37.589",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 57585,
+ "wav_bytes": 123244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.85,
+ "pcm_bytes": 123200,
+ "declared_bytes": 123200,
+ "asr_text": "( 無法拘捕 )"
+}

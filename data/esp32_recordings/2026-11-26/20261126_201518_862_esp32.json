@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T20:15:18.862",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 64627,
+ "wav_bytes": 329580,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 10.3,
+ "pcm_bytes": 329536,
+ "declared_bytes": 329536,
+ "asr_text": "我去一边吃一下"
+}

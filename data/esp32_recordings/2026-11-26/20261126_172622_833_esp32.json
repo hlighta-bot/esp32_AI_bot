@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:26:22.833",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 1090156,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 34.07,
+ "pcm_bytes": 1090112,
+ "declared_bytes": 1090112,
+ "asr_text": "他本来讲的话从幅大的角来讲的话他当然是说其选择乐乐或者群众"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:26:31.502",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63609,
+ "wav_bytes": 115398,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.6,
+ "pcm_bytes": 115354,
+ "declared_bytes": 115354,
+ "asr_text": "我还要在那儿还要那儿过去"
+}

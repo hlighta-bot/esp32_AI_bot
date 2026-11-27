@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T15:17:07.326",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53545,
+ "wav_bytes": 52716,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.65,
+ "pcm_bytes": 52672,
+ "declared_bytes": 52672,
+ "asr_text": "天是星期几"
+}

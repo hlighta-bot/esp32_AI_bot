@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:28:04.852",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437868,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.68,
+ "pcm_bytes": 437824,
+ "declared_bytes": 437824,
+ "asr_text": "有很多人做的日式工艺其实只是看起来像而已"
+}

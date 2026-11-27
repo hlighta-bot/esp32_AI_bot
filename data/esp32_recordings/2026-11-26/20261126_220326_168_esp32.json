@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:03:26.168",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 261868,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 8.18,
+ "pcm_bytes": 261824,
+ "declared_bytes": 261824,
+ "asr_text": "我看着你没抓着的,不用了,我给你一场"
+}

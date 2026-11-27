@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:34:53.766",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 410092,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 12.81,
+ "pcm_bytes": 410048,
+ "declared_bytes": 410048,
+ "asr_text": "我以为你会不会有什么事"
+}

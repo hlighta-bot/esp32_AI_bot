@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T11:57:25.059",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53473,
+ "wav_bytes": 118828,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.71,
+ "pcm_bytes": 118784,
+ "declared_bytes": 118784,
+ "asr_text": "歌上都嫂弟弟不放乎狂 并是不要塞对策赛的"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:24:21.525",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 347244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 10.85,
+ "pcm_bytes": 347200,
+ "declared_bytes": 347200,
+ "asr_text": "其第一要物的话呢是知道这个知识本身这个东西"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:10:53.591",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 433004,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.53,
+ "pcm_bytes": 432960,
+ "declared_bytes": 432960,
+ "asr_text": "我現在也沒阻力也沒想到我在開工作"
+}

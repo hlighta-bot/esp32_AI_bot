@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T10:43:53.394",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.67,
+ "pcm_bytes": 437312,
+ "declared_bytes": 437312,
+ "asr_text": "这些东西我们已经在这边实施大型的一位收场外面也想做得非常可爱"
+}

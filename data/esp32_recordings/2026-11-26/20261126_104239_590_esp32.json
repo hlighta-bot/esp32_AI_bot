@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T10:42:39.590",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58140,
+ "wav_bytes": 84844,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.65,
+ "pcm_bytes": 84800,
+ "declared_bytes": 84800,
+ "asr_text": "走开 走开"
+}

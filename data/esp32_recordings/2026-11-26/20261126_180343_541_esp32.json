@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T18:03:43.541",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51575,
+ "wav_bytes": 92268,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.88,
+ "pcm_bytes": 92224,
+ "declared_bytes": 92224,
+ "asr_text": "我刚才在做那个杀利用"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:33:33.211",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63634,
+ "wav_bytes": 200556,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 6.27,
+ "pcm_bytes": 200512,
+ "declared_bytes": 200512,
+ "asr_text": "(你不想再用給他)(現在我有放的)"
+}

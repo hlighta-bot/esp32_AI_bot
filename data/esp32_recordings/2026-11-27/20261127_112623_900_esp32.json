@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:26:23.900",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437868,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.68,
+ "pcm_bytes": 437824,
+ "declared_bytes": 437824,
+ "asr_text": "上面也是一样的强面如果做了这个SW供法以后管线就可以直接在这个空枪层里面走了"
+}

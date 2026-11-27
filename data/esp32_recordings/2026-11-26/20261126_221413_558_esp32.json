@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:14:13.558",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 260844,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 8.15,
+ "pcm_bytes": 260800,
+ "declared_bytes": 260800,
+ "asr_text": "你一样叫你是偷办的时候你最还是你不知道后来就叫你了那你就有什么值得你就是偷办分家了"
+}

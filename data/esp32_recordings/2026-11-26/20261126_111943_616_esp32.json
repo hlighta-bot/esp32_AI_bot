@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T11:19:43.616",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53473,
+ "wav_bytes": 104044,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.25,
+ "pcm_bytes": 104000,
+ "declared_bytes": 104000,
+ "asr_text": "流行撤到眼罩浪位也从背景透亮自己放在这时有用"
+}

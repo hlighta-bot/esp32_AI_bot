@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:47:25.225",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 62336,
+ "wav_bytes": 165868,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.18,
+ "pcm_bytes": 165824,
+ "declared_bytes": 165824,
+ "asr_text": "( 無所謂的 藏的優良字 )( 現在染重了 )"
+}

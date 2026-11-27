@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:57:46.345",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 101008,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.16,
+ "pcm_bytes": 100964,
+ "declared_bytes": 100964,
+ "asr_text": "一切一路到内部大人这次的出场被气着"
+}

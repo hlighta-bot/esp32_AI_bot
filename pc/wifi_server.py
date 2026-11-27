@@ -99,6 +99,8 @@ sys.path.insert(
 
 import config
 
+import recording_store
+
 from send_wav import ESP32Player
 
 from voice_pipeline import (
@@ -132,6 +134,38 @@ CHUNK_SIZE = config.CHUNK_SIZE
 # ============================================================
 
 MAX_SESSION_BYTES = 4 * 1024 * 1024
+
+
+# ============================================================
+# socket 轮询间隔
+#
+# PC 侧主动推流时，需要让 run() 线程尽快让出 socket。
+#
+# 采用短超时轮询：
+#   _recv_exact() 遇到 socket.timeout 本来就 continue 重试，
+#   语义不变，只是把检查粒度从 TCP_IO_TIMEOUT 收紧到 200ms。
+# ============================================================
+
+SOCK_POLL_TIMEOUT = 0.2
+
+
+# ============================================================
+# PC 侧主动推流中断信号
+#
+# 改造背景：
+#
+#   MAX9814 模拟麦克风不可用，
+#   链路改为：
+#
+#       PC 端输入 → LLM → TTS → PLAY → ESP32 播放
+#
+# 推流必须独占 socket（要逐块收 ACK），
+# 因此需要把 run() 线程从 recv() 中叫出来。
+# ============================================================
+
+class _RecvInterrupted(Exception):
+    """run() 阻塞等待上行帧时，被 PC 侧推流请求中断。"""
+    pass
 
 
 # ============================================================
@@ -192,6 +226,20 @@ class ClientSession(threading.Thread):
         self._pending_pcm = b""
 
         # ========================================================
+        # P0 播放解锁状态（PC 端永久失聪修复）
+        #
+        # _play_started     ：本回合是否已经开始发送 PLAY 头/PCM
+        #                     （半截 PLAY 后禁止任何补发）
+        # _empty_play_sent  ：本回合是否已经发送过空 PLAY（防重复）
+        # _session_overflow ：本回合 PCM 是否因 4MB 上限被丢弃
+        # ========================================================
+        self._play_started = False
+
+        self._empty_play_sent = False
+
+        self._session_overflow = False
+
+        # ========================================================
         # 会话控制层 (P1 + P2)
         #
         # CommandRouter 负责 ASR 文本分类：
@@ -207,6 +255,28 @@ class ClientSession(threading.Thread):
 
         self._command_router = CommandRouter()
         self._wake_activated = False
+
+        # ========================================================
+        # PC 侧主动推流控制
+        #
+        # _recv_interrupt:
+        #   置位后 _recv_exact() 在轮询点抛 _RecvInterrupted，
+        #   让 run() 立刻交出 socket。
+        #
+        # _reading:
+        #   run() 是否正处于「读 socket」窗口内。
+        #
+        # _speaking:
+        #   推流进行中，run() 不得进入读取。
+        #
+        # _speak_lock:
+        #   同一时刻只允许一路推流。
+        # ========================================================
+
+        self._recv_interrupt = threading.Event()
+        self._reading = threading.Event()
+        self._speaking = threading.Event()
+        self._speak_lock = threading.Lock()
 
 
     # ========================================================
@@ -257,6 +327,18 @@ class ClientSession(threading.Thread):
                 )
 
             except socket.timeout:
+
+                # =================================================
+                # PC 侧要求推流：立刻让出 socket
+                #
+                # 只在「等 run() 线程退出读取」阶段置位，
+                # 推流开始后标志即清零，
+                # 不影响 _send_play_chunks() 读 ACK。
+                # =================================================
+
+                if self._recv_interrupt.is_set():
+
+                    raise _RecvInterrupted()
 
                 # =================================================
                 # 关键修改：
@@ -347,6 +429,17 @@ class ClientSession(threading.Thread):
                 # 不退出。
                 # ================================================
 
+                # ================================================
+                # PC 侧推流进行中：不碰 socket
+                # ================================================
+
+                if self._speaking.is_set():
+
+                    time.sleep(0.01)
+
+                    continue
+
+
                 frame = self._read_one_frame()
 
 
@@ -357,6 +450,12 @@ class ClientSession(threading.Thread):
 
 
                 kind, payload = frame
+
+
+                if kind == "PAUSED":
+
+                    # PC 侧正在准备推流，本轮让出 socket
+                    continue
 
 
                 if kind == "RECM":
@@ -392,6 +491,33 @@ class ClientSession(threading.Thread):
                     )
 
 
+        except (
+            BrokenPipeError,
+            ConnectionResetError,
+            ConnectionAbortedError,
+        ) as e:
+
+            print(
+                f"{self.log_prefix} "
+                f"[conn] socket closed: {e!r}"
+            )
+
+            self.stop_event.set()
+
+
+        except Exception as e:
+
+            # P0-A：异常不允许无控制地穿透 run()。
+            # 记录日志、置位停止信号，由 finally 统一关闭连接。
+            print(
+                f"{self.log_prefix} "
+                f"[conn] unexpected error, "
+                f"session aborted: {e!r}"
+            )
+
+            self.stop_event.set()
+
+
         finally:
 
             try:
@@ -412,6 +538,26 @@ class ClientSession(threading.Thread):
     # ========================================================
 
     def _read_one_frame(self):
+
+        self._reading.set()
+
+        try:
+
+            return self._read_one_frame_inner()
+
+        except _RecvInterrupted:
+
+            return (
+                "PAUSED",
+                None
+            )
+
+        finally:
+
+            self._reading.clear()
+
+
+    def _read_one_frame_inner(self):
         """
         读取：
 
@@ -565,6 +711,8 @@ class ClientSession(threading.Thread):
 
             self._session_bytes = 0
 
+            self._session_overflow = False
+
             self._session_t0 = time.time()
 
 
@@ -615,6 +763,10 @@ class ClientSession(threading.Thread):
                 f"({self._session_bytes}), drop"
             )
 
+            # P0-A：记录"本轮 PCM 被丢弃"，
+            # RPTF 时必须仍然发送一次空 PLAY 解锁 ESP32。
+            self._session_overflow = True
+
             self._session_pcm = None
 
             self._session_bytes = 0
@@ -627,6 +779,16 @@ class ClientSession(threading.Thread):
     def _handle_rptf(self, total_size):
 
         t0 = time.time()
+
+        # ========================================================
+        # P0：每回合复位播放解锁状态
+        # ========================================================
+        self._play_started = False
+
+        self._empty_play_sent = False
+
+        # 未产生可播放 PCM 时的解锁原因（日志 / 验收用）
+        reply_reason = "no-tts"
 
 
         # ========================================================
@@ -641,9 +803,48 @@ class ClientSession(threading.Thread):
             or self._session_pcm is None
         ):
 
+            # ----------------------------------------------------
+            # P0-A 出口 1：
+            #
+            # PCM 因 4MB 上限被丢弃（_handle_rec 已置位），
+            # 此时没有任何可送 ASR 的数据，
+            # 但 ESP32 已经发出 RPTF 并进入 WAITING_FOR_PLAYBACK，
+            # 必须发送一次空 PLAY 解锁。
+            # ----------------------------------------------------
+            if self._session_overflow:
+
+                print(
+                    f"{self.log_prefix} "
+                    f"[rptf] no PCM (dropped by size limit), "
+                    f"send empty PLAY to unlock ESP32"
+                )
+
+                self._session_overflow = False
+
+                self._clear_session()
+
+                self._safe_empty_play(
+                    "overflow-drop"
+                )
+
+                print(
+                    f"{self.log_prefix} "
+                    f"round took "
+                    f"{time.time() - t0:.1f}s"
+                )
+
+                return
+
+            # ----------------------------------------------------
+            # P0-A 出口 2：
+            #
+            # 真正的"没有录音会话"（重复 RPTF / 协议错乱）。
+            # 此时不发送空 PLAY，避免重复解锁。
+            # ----------------------------------------------------
             print(
                 f"{self.log_prefix} "
-                f"RPTF without RECM, skip"
+                f"RPTF without RECM, skip "
+                f"(no session, no PLAY)"
             )
 
             return
@@ -678,9 +879,33 @@ class ClientSession(threading.Thread):
         # PCM → WAV
         # ========================================================
 
-        wav_bytes = pcm_to_wav(
-            pcm
-        )
+        try:
+
+            wav_bytes = pcm_to_wav(
+                pcm
+            )
+
+        except Exception as e:
+
+            # P0-A 出口 3：WAV 处理失败
+            print(
+                f"{self.log_prefix} "
+                f"[wav] pcm_to_wav failed: {e!r}"
+            )
+
+            self._clear_session()
+
+            self._safe_empty_play(
+                "wav-failed"
+            )
+
+            print(
+                f"{self.log_prefix} "
+                f"round took "
+                f"{time.time() - t0:.1f}s"
+            )
+
+            return
 
 
         # ========================================================
@@ -710,7 +935,31 @@ class ClientSession(threading.Thread):
         # ASR（Whisper，不依赖 LLM）
         # --------------------------------------------------------
 
-        user_text = transcribe(wav_bytes)
+        try:
+
+            user_text = transcribe(wav_bytes)
+
+        except Exception as e:
+
+            # P0-A 出口 4：ASR 失败
+            print(
+                f"{self.log_prefix} "
+                f"[asr] transcribe failed: {e!r}"
+            )
+
+            self._clear_session()
+
+            self._safe_empty_play(
+                "asr-failed"
+            )
+
+            print(
+                f"{self.log_prefix} "
+                f"round took "
+                f"{time.time() - t0:.1f}s"
+            )
+
+            return
 
         if user_text:
             print(
@@ -725,11 +974,39 @@ class ClientSession(threading.Thread):
         # SERVO_COMMAND 对应的命令码。
         # --------------------------------------------------------
 
-        cmd_result = self._command_router.classify_with_details(
-            user_text
-        )
-        cmd_type = cmd_result.cmd_type
-        servo_code = cmd_result.servo_command
+        try:
+
+            cmd_result = (
+                self._command_router
+                .classify_with_details(
+                    user_text
+                )
+            )
+
+            cmd_type = cmd_result.cmd_type
+            servo_code = cmd_result.servo_command
+
+        except Exception as e:
+
+            # P0-A 出口 5：分类失败
+            print(
+                f"{self.log_prefix} "
+                f"[route] classify failed: {e!r}"
+            )
+
+            self._clear_session()
+
+            self._safe_empty_play(
+                "route-failed"
+            )
+
+            print(
+                f"{self.log_prefix} "
+                f"round took "
+                f"{time.time() - t0:.1f}s"
+            )
+
+            return
 
         # --------------------------------------------------------
         # SLEEPING 状态
@@ -743,9 +1020,24 @@ class ClientSession(threading.Thread):
                     f"[wake] activated by '{user_text}'"
                 )
                 self._wake_activated = True
-                reply_wav = synthesize(
-                    config.WAKE_WORD_REPLY
-                )
+
+                try:
+
+                    reply_wav = synthesize(
+                        config.WAKE_WORD_REPLY
+                    )
+
+                except Exception as e:
+
+                    # P0-A 出口 6：TTS 失败（唤醒确认语）
+                    print(
+                        f"{self.log_prefix} "
+                        f"[tts] synthesize failed: {e!r}"
+                    )
+
+                    reply_wav = None
+
+                    reply_reason = "tts-failed"
 
             else:
                 # INTERRUPT / USER_TEXT / SERVO_COMMAND / 空 ASR
@@ -807,9 +1099,24 @@ class ClientSession(threading.Thread):
                     f"[wake] re-activated by "
                     f"'{user_text}'"
                 )
-                reply_wav = synthesize(
-                    config.WAKE_WORD_REPLY
-                )
+
+                try:
+
+                    reply_wav = synthesize(
+                        config.WAKE_WORD_REPLY
+                    )
+
+                except Exception as e:
+
+                    # P0-A 出口 7：TTS 失败（再次唤醒确认语）
+                    print(
+                        f"{self.log_prefix} "
+                        f"[tts] synthesize failed: {e!r}"
+                    )
+
+                    reply_wav = None
+
+                    reply_reason = "tts-failed"
 
             else:
                 # USER_TEXT → 交给 LLM Router
@@ -825,32 +1132,74 @@ class ClientSession(threading.Thread):
                 # LLM Router 可以切换：
                 #   Ollama / SenseNova / Gemini / ...
                 # 不影响唤醒/打断逻辑。
-                reply_wav = pipeline_text(
-                    user_text,
-                    llm_engine=self.llm_engine
-                )
+                try:
+
+                    reply_wav = pipeline_text(
+                        user_text,
+                        llm_engine=self.llm_engine
+                    )
+
+                except Exception as e:
+
+                    # P0-A 出口 8：LLM / TTS 管线失败
+                    print(
+                        f"{self.log_prefix} "
+                        f"[llm] pipeline_text failed: {e!r}"
+                    )
+
+                    reply_wav = None
+
+                    reply_reason = "llm-or-tts-failed"
 
 
         # ========================================================
-        # 保存调试 WAV
+        # 上行录音落盘
+        #
+        # 统一保存到 config.ESP32_RECORDING_DIR/<YYYY-MM-DD>/，
+        # 文件名含时间戳与来源标记，并按 KEEP_DAYS 自动清理。
+        #
+        # 开关：config.ESP32_RECORDING_SAVE（默认开启）
+        # 实现：pc/recording_store.py
         # ========================================================
 
         try:
 
-            with open(
-                f"debug_{int(time.time())}.wav",
-                "wb"
-            ) as f:
+            rec_path = recording_store.save_recording(
+                wav_bytes,
+                source="esp32",
+                addr=getattr(self, "addr", None),
+                extra={
+                    "duration_s": round(duration, 2),
+                    "pcm_bytes": len(pcm),
+                    "declared_bytes": total_size,
+                    "asr_text": user_text or "",
+                },
+            )
 
-                f.write(
-                    wav_bytes
+            if rec_path:
+
+                print(
+                    f"{self.log_prefix} "
+                    f"recording saved: {rec_path}"
                 )
+
+            # 兼容旧调试开关：默认关闭，设为 DEBUG_WAV_SAVE=1 才写 cwd
+            if getattr(config, "DEBUG_WAV_SAVE", False):
+
+                with open(
+                    f"debug_{int(time.time())}.wav",
+                    "wb"
+                ) as f:
+
+                    f.write(
+                        wav_bytes
+                    )
 
         except Exception as e:
 
             print(
                 f"{self.log_prefix} "
-                f"debug wav save failed: {e}"
+                f"recording save failed: {e}"
             )
 
 
@@ -860,9 +1209,23 @@ class ClientSession(threading.Thread):
 
         if reply_wav:
 
-            self._send_reply(
+            if not self._send_reply(
                 reply_wav
-            )
+            ):
+
+                # P0-A 出口 9：PLAY 发送失败。
+                #
+                # - PLAY 头已发出（半截 PLAY）→ _safe_empty_play 拒绝补发
+                # - 一个字节都没发出（如 WAV 解析失败）→ 仍解锁 ESP32
+                print(
+                    f"{self.log_prefix} "
+                    f"[play] reply PLAY failed, "
+                    f"unlock ESP32 if nothing was sent"
+                )
+
+                self._safe_empty_play(
+                    "play-send-failed"
+                )
 
         else:
 
@@ -889,7 +1252,9 @@ class ClientSession(threading.Thread):
                 f"to unlock ESP32"
             )
 
-            self._send_empty_play()
+            self._safe_empty_play(
+                reply_reason
+            )
 
 
         # ========================================================
@@ -923,6 +1288,183 @@ class ClientSession(threading.Thread):
 
 
     # ========================================================
+    # PC 侧主动推流
+    #
+    # MAX9814 不可用后的新主链路：
+    #
+    #   PC 输入（键盘 / PC 麦克风）
+    #     ↓
+    #   LLM
+    #     ↓
+    #   TTS（edge-tts → WAV）
+    #     ↓
+    #   PLAY + chunks + ACK
+    #     ↓
+    #   ESP32 I2S 播放
+    #
+    # 与 run() 线程互斥步骤：
+    #
+    #   1. 置 _speaking，禁止 run() 进入读取
+    #   2. 置 _recv_interrupt，把正在 recv 的 run() 叫出来
+    #   3. 等 _reading 清零
+    #   4. 清 _recv_interrupt，独占 socket 推流
+    #   5. 清 _speaking，run() 恢复等待
+    # ========================================================
+
+    def speak_wav(self, wav_bytes):
+
+        if not wav_bytes:
+
+            print(
+                f"{self.log_prefix} "
+                f"speak_wav: empty audio"
+            )
+
+            return False
+
+
+        with self._speak_lock:
+
+            self._speaking.set()
+
+            self._recv_interrupt.set()
+
+            waited = 0.0
+
+            while self._reading.is_set() and waited < 2.0:
+
+                time.sleep(0.005)
+
+                waited += 0.005
+
+
+            if self._reading.is_set():
+
+                print(
+                    f"{self.log_prefix} "
+                    f"speak_wav: reader did not yield "
+                    f"({waited:.2f}s)"
+                )
+
+
+            self._recv_interrupt.clear()
+
+
+            try:
+
+                print(
+                    f"{self.log_prefix} "
+                    f"speak_wav: pushing "
+                    f"{len(wav_bytes)} B wav"
+                )
+
+                return self._send_reply(
+                    wav_bytes
+                )
+
+
+            finally:
+
+                self._pending_pcm = b""
+
+                self._speaking.clear()
+
+
+    def speak_text(self, text, llm_engine=None):
+
+        if not text:
+
+            return False
+
+
+        print(
+            f"{self.log_prefix} [pc] {text}"
+        )
+
+
+        # 命令路由优先：唤醒词 / 打断词 / 舵机命令不经过 LLM
+
+        if self.route_text_command(text):
+
+            return True
+
+
+        wav = pipeline_text(
+            text,
+            llm_engine=(
+                llm_engine
+                or self.llm_engine
+            )
+        )
+
+
+        if not wav:
+
+            print(
+                f"{self.log_prefix} "
+                f"speak_text: no reply generated"
+            )
+
+            return False
+
+
+        return self.speak_wav(wav)
+
+
+    def speak_audio(self, wav_bytes, llm_engine=None):
+        """PC 麦克风 / 任意 WAV → ASR → LLM → TTS → 播放"""
+
+        if not wav_bytes:
+
+            return False
+
+
+        from voice_pipeline import transcribe, pipeline_text
+
+        user_text = transcribe(wav_bytes)
+
+        if not user_text:
+
+            print(
+                f"{self.log_prefix} "
+                f"speak_audio: ASR 无结果"
+            )
+
+            return False
+
+        print(
+            f"{self.log_prefix} [user] {user_text}"
+        )
+
+        # 命令路由优先：唤醒词 / 打断词 / 舵机命令不经过 LLM
+
+        if self.route_text_command(user_text):
+
+            return True
+
+        out = pipeline_text(
+            user_text,
+            llm_engine=(
+                llm_engine
+                or self.llm_engine
+            )
+        )
+
+
+        if not out:
+
+            print(
+                f"{self.log_prefix} "
+                f"speak_audio: pipeline returned empty"
+            )
+
+            return False
+
+
+        return self.speak_wav(out)
+
+
+    # ========================================================
     # 下发 TTS
     # ========================================================
 
@@ -932,14 +1474,14 @@ class ClientSession(threading.Thread):
             wav_bytes
         ):
 
-            return
+            return False
 
 
         if not self._send_play_chunks(
             wav_bytes
         ):
 
-            return
+            return False
 
 
         print(
@@ -947,6 +1489,8 @@ class ClientSession(threading.Thread):
             f"PLAY completed, "
             f"TCP connection kept alive"
         )
+
+        return True
 
 
     # ========================================================
@@ -1056,6 +1600,10 @@ class ClientSession(threading.Thread):
             )
         )
 
+
+        # P0-B：一旦开始发送 PLAY 头，即视为"已开始 PLAY"。
+        # 后续任何发送失败都不得再补发空 PLAY。
+        self._play_started = True
 
         try:
 
@@ -1189,6 +1737,156 @@ class ClientSession(threading.Thread):
     # ESP32 的 playPCM(0) 不播放任何内容，
     # 直接完成并调用 notifyPlaybackDone()。
     # ========================================================
+
+    # ========================================================
+    # PC 文本命令路由（与 ASR 路径共用同一状态机）
+    #
+    # 返回 True：命令已在内部处理完毕（唤醒词 / 打断词 /
+    #            舵机命令），调用方不得再走 LLM。
+    # 返回 False：普通对话文本，调用方按常规 LLM → TTS 处理。
+    # ========================================================
+
+    def route_text_command(self, user_text: str) -> bool:
+
+        cmd_result = self._command_router.classify_with_details(
+            user_text
+        )
+        cmd_type = cmd_result.cmd_type
+        servo_code = cmd_result.servo_command
+
+        # ---------------- SLEEPING ----------------
+
+        if not self._wake_activated:
+
+            if cmd_type == CommandType.WAKE_WORD:
+                print(
+                    f"{self.log_prefix} "
+                    f"[wake] activated by '{user_text}' (pc)"
+                )
+                self._wake_activated = True
+                wav = synthesize(config.WAKE_WORD_REPLY)
+                if wav:
+                    self.speak_wav(wav)
+                return True
+
+            print(
+                f"{self.log_prefix} "
+                f"[wake] sleeping, cmd={cmd_type.value}, ignored (pc)"
+            )
+            return True
+
+        # ---------------- ACTIVE ----------------
+
+        if cmd_type == CommandType.INTERRUPT:
+            print(
+                f"{self.log_prefix} "
+                f"[interrupt] '{user_text}' (pc), no TTS"
+            )
+            self._send_empty_play()
+            return True
+
+        if cmd_type == CommandType.SERVO_COMMAND:
+            print(
+                f"{self.log_prefix} "
+                f"[servo] '{user_text}' (pc) "
+                f"cmd=0x{servo_code:02X}"
+            )
+            self._send_servo_command(servo_code)
+            self._send_empty_play()
+            return True
+
+        if cmd_type == CommandType.WAKE_WORD:
+            print(
+                f"{self.log_prefix} "
+                f"[wake] re-activated by '{user_text}' (pc)"
+            )
+            wav = synthesize(config.WAKE_WORD_REPLY)
+            if wav:
+                self.speak_wav(wav)
+            return True
+
+        return False
+
+
+    # ========================================================
+    # P0-D 空 PLAY 安全发送
+    #
+    # 约束：
+    #   - 只负责"当前连接 + 当前回合"的一次空 PLAY
+    #   - 已开始发送 PLAY（半截 PLAY）时拒绝发送
+    #   - 本回合已发送过则拒绝重复发送
+    #   - 连接即将关闭（stop_event 置位）时拒绝发送
+    #   - 发送失败只记录错误并返回 False，不假装成功
+    # ========================================================
+
+    def _safe_empty_play(self, reason):
+
+        if self._play_started:
+
+            print(
+                f"{self.log_prefix} "
+                f"[play] empty PLAY refused: "
+                f"PLAY already started "
+                f"(reason={reason}), "
+                f"close connection and wait for reconnect"
+            )
+
+            return False
+
+        if self._empty_play_sent:
+
+            print(
+                f"{self.log_prefix} "
+                f"[play] empty PLAY skipped: "
+                f"already sent this round "
+                f"(reason={reason})"
+            )
+
+            return False
+
+        if self.stop_event.is_set():
+
+            print(
+                f"{self.log_prefix} "
+                f"[play] empty PLAY skipped: "
+                f"connection closing "
+                f"(reason={reason})"
+            )
+
+            return False
+
+        # 先置位：任何后续异常路径都不可能重复发送
+        self._empty_play_sent = True
+
+        ok = self._send_empty_play()
+
+        if ok:
+
+            print(
+                f"{self.log_prefix} "
+                f"[play] empty PLAY ok "
+                f"(reason={reason})"
+            )
+
+        else:
+
+            print(
+                f"{self.log_prefix} "
+                f"[play] empty PLAY FAILED "
+                f"(reason={reason})"
+            )
+
+        return ok
+
+
+    def _clear_session(self):
+
+        self._session_pcm = None
+
+        self._session_bytes = 0
+
+        self._session_t0 = None
+
 
     def _send_empty_play(self):
 
@@ -1501,7 +2199,7 @@ class AudioServer:
                 # =================================================
 
                 sock.settimeout(
-                    config.TCP_IO_TIMEOUT
+                    SOCK_POLL_TIMEOUT
                 )
 
 
@@ -1538,6 +2236,72 @@ class AudioServer:
         finally:
 
             self.stop()
+
+
+    # ========================================================
+    # PC 侧主动对话入口
+    # ========================================================
+
+    def get_active_session(self):
+        """返回第一个仍存活的 ClientSession；没有则 None"""
+
+        with self._lock:
+
+            for sess in list(
+                self._sessions
+            ):
+
+                if (
+                    sess.is_alive()
+                    and not sess.stop_event.is_set()
+                ):
+
+                    return sess
+
+
+        return None
+
+
+    def speak_text(self, text, llm_engine=None):
+        """PC 文本 → LLM → TTS → ESP32 播放"""
+
+        sess = self.get_active_session()
+
+        if sess is None:
+
+            print(
+                "[server] speak_text: "
+                "no ESP32 client connected"
+            )
+
+            return False
+
+
+        return sess.speak_text(
+            text,
+            llm_engine=llm_engine
+        )
+
+
+    def speak_audio(self, wav_bytes, llm_engine=None):
+        """PC WAV → ASR → LLM → TTS → ESP32 播放"""
+
+        sess = self.get_active_session()
+
+        if sess is None:
+
+            print(
+                "[server] speak_audio: "
+                "no ESP32 client connected"
+            )
+
+            return False
+
+
+        return sess.speak_audio(
+            wav_bytes,
+            llm_engine=llm_engine
+        )
 
 
     # ========================================================
@@ -1646,6 +2410,27 @@ def main():
         f"[server] current llm engine: "
         f"{server.llm_engine}"
     )
+
+
+    # ========================================================
+    # PC 侧主动对话控制台
+    # ========================================================
+
+    try:
+
+        from pc_chat import start_pc_chat_console
+
+        start_pc_chat_console(
+            server,
+            llm_engine=args.engine
+        )
+
+
+    except ImportError as e:
+
+        print(
+            f"[server] pc_chat console disabled: {e}"
+        )
 
 
     server.serve_forever()

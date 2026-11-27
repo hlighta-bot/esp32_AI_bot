@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T15:17:45.381",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53545,
+ "wav_bytes": 56556,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.77,
+ "pcm_bytes": 56512,
+ "declared_bytes": 56512,
+ "asr_text": "疼琢磨在哪裡嗎"
+}

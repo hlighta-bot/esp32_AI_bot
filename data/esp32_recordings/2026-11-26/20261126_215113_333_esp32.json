@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:51:13.333",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 62336,
+ "wav_bytes": 187244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.85,
+ "pcm_bytes": 187200,
+ "declared_bytes": 187200,
+ "asr_text": "现在他还要裹着他,刚刚他4分钟"
+}

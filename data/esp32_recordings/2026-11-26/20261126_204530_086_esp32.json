@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T20:45:30.086",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 64627,
+ "wav_bytes": 1916780,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 59.9,
+ "pcm_bytes": 1916736,
+ "declared_bytes": 1916736,
+ "asr_text": "我把我的几身衣讨论我一起说一声吧"
+}

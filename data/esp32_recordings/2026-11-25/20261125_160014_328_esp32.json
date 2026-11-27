@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:00:14.328",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 56536,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.77,
+ "pcm_bytes": 56492,
+ "declared_bytes": 56492,
+ "asr_text": "然后就拿起来就往后推起来"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T20:50:31.798",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 64627,
+ "wav_bytes": 2979692,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 93.11,
+ "pcm_bytes": 2979648,
+ "declared_bytes": 2979648,
+ "asr_text": "今天我们不是当地长的都到的特地来自安全软这个多久"
+}

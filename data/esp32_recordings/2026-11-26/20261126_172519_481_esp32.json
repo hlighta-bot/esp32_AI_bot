@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:25:19.481",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 185260,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.79,
+ "pcm_bytes": 185216,
+ "declared_bytes": 185216,
+ "asr_text": "在那邊花開獎的證據 花開獎的邏輯必要 才能其他人集結的基礎能先瞭解"
+}

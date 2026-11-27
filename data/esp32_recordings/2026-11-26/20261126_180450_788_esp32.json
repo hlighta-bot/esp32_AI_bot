@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T18:04:50.788",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51575,
+ "wav_bytes": 75116,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.35,
+ "pcm_bytes": 75072,
+ "declared_bytes": 75072,
+ "asr_text": "好啊"
+}

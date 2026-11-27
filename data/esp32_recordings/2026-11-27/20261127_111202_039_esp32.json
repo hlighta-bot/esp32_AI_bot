@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:12:02.039",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.67,
+ "pcm_bytes": 437312,
+ "declared_bytes": 437312,
+ "asr_text": "一小全场部长真正开场没人认识歌词只能笑着点头跟着要杀吹你突然理解了他们刚才"
+}

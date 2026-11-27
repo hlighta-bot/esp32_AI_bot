@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:24:07.265",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 111468,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.48,
+ "pcm_bytes": 111424,
+ "declared_bytes": 111424,
+ "asr_text": "他明白你对学习大人怎么想以前跟你解释过"
+}

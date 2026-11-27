@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:04:08.643",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 258156,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 8.07,
+ "pcm_bytes": 258112,
+ "declared_bytes": 258112,
+ "asr_text": "(有關裂頭裝的前面,只有兩次)(我現在在貼一個肩膀,還沒裂頭裝的東西)"
+}

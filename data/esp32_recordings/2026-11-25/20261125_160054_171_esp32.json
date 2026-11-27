@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:00:54.171",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 229778,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 7.18,
+ "pcm_bytes": 229734,
+ "declared_bytes": 229734,
+ "asr_text": "你快把手机放在我底下 放到你底下"
+}

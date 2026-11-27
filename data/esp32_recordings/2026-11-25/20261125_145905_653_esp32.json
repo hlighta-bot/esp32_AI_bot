@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T14:59:05.653",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 59015,
+ "wav_bytes": 26666,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.83,
+ "pcm_bytes": 26622,
+ "declared_bytes": 26622,
+ "asr_text": "( 字幕:郭文貴 )"
+}

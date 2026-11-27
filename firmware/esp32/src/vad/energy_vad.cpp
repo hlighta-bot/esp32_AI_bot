@@ -1,5 +1,5 @@
 // ============================================================
-// energy_vad.cpp - 能量阈值 VAD 实现
+// energy_vad.cpp - 能量阈值 VAD 实现（自适应结束阈值 + 最长兜底）
 // ============================================================
 //
 // 算法：
@@ -7,37 +7,30 @@
 //   1. 对当前窗口计算 AC RMS：
 //        RMS = sqrt(Σ(x - mean)^2 / N)
 //
-//   2. VAD_IDLE：
+//   2. 噪声底跟踪（OP-4D.8B）：
+//        非对称一阶整数跟踪，快速下降 / 缓慢上升
+//
+//          rms < noiseFloor            → 下降 floor -= Δ/8   (τ≈0.26 s)
+//          noiseFloor <= rms < start   → 上升 floor += Δ/64  (τ≈2.0 s)
+//          rms >= start（语音帧）      → 不参与抬升
+//          VAD_SPEAK 中                → 只允许下降，或每次最多 +1
+//
+//   3. 结束阈值：
+//        endThreshold = max(DEFAULT_END_FLOOR, noiseFloor * K_END)
+//      （不再使用"启动阈值×0.6"的硬耦合）
+//
+//   4. VAD_IDLE：
 //        RMS >= startThreshold
-//        ↓
-//        开始计时
-//        ↓
-//        连续达到 minVoiceMs
-//        ↓
+//        ↓ 连续达到 minVoiceMs
 //        VAD_SPEAK
 //
-//   3. VAD_SPEAK：
-//        RMS >= endThreshold
-//        ↓
-//        认为仍然有声音
+//   5. VAD_SPEAK：
+//        RMS >= endThreshold            → 刷新 _lastVoiceMs
+//        RMS <  endThreshold 且静音达到 silenceMs
+//                                       → VAD_END (reason=silence)
+//        SPEAK 持续 >= MAX_RECORD_MS    → VAD_END (reason=maxlen)
 //
-//        RMS < endThreshold
-//        ↓
-//        开始静音计时
-//        ↓
-//        连续达到 silenceMs
-//        ↓
-//        VAD_END
-//
-// 双阈值：
-//   startThreshold = 500
-//   endThreshold   = 300
-//
-// 这样可以避免：
-//   静音 RMS ≈ 300
-//   偶尔噪声 > 400
-//   ↓
-//   立即触发 VAD
+//   6. VAD_END：交给上层处理后自动回 IDLE
 //
 // 数值稳定性：
 //   使用 uint64_t 累加平方，避免 int32 溢出。
@@ -47,13 +40,21 @@
 
 EnergyVad::EnergyVad()
     : _rmsThreshold(500)
-    , _endThreshold(300)
+    , _endThreshold(DEFAULT_END_FLOOR)
     , _minVoiceMs(200)
-    , _silenceMs(700)
+    , _silenceMs(1200)
     , _state(VAD_IDLE)
     , _triggerMs(0)
     , _lastVoiceMs(0)
     , _lastRms(0)
+    , _noiseFloor(0)
+    , _noiseReady(false)
+    , _speakStartMs(0)
+    , _statWindowStart(0)
+    , _statNoiseMin(0xFFFFFFFFu)
+    , _statNoiseMax(0)
+    , _statNoiseSum(0)
+    , _statCount(0)
 {
 }
 
@@ -65,22 +66,33 @@ void EnergyVad::begin(uint32_t rmsThreshold,
     _minVoiceMs   = minVoiceMs;
     _silenceMs    = silenceMs;
 
-    // 当前麦克风实测：
+    // --------------------------------------------------------
+    // OP-4D.8B：结束阈值不再由启动阈值 ×0.6 推导
     //
-    // 静音 RMS ≈ 290~350
-    // 普通说话 RMS ≈ 700~1000
+    // 原实现（已废弃）：
+    //   _endThreshold = (_rmsThreshold * 6) / 10;
     //
-    // 因此结束阈值采用启动阈值的 60%。
+    // 新实现：结束阈值跟随噪声底，启动阈值仍用配置值
+    //         endThreshold = max(DEFAULT_END_FLOOR, noiseFloor*K_END)
     //
-    // 默认：
-    //   500 * 0.6 = 300
-    //
-    // 同时保证至少为 1。
-    _endThreshold = (_rmsThreshold * 6) / 10;
+    // 噪声底尚未收敛时先取下限，后续每个数据块动态刷新。
+    // --------------------------------------------------------
+    _endThreshold = DEFAULT_END_FLOOR;
 
     if (_endThreshold < 1) {
         _endThreshold = 1;
     }
+
+    // 噪声底冷启动：第一块 RMS 作为初值
+    _noiseFloor = 0;
+    _noiseReady = false;
+
+    // 30 s 统计窗口复位
+    _statWindowStart = 0;
+    _statNoiseMin    = 0xFFFFFFFFu;
+    _statNoiseMax    = 0;
+    _statNoiseSum    = 0;
+    _statCount       = 0;
 
     reset();
 }
@@ -92,6 +104,10 @@ void EnergyVad::reset()
     _triggerMs = 0;
     _lastVoiceMs = 0;
     _lastRms = 0;
+
+    // 噪声底估计跨会话保留（reset 不清 _noiseFloor / _noiseReady），
+    // 仅清除本次会话的时长锚点。
+    _speakStartMs = 0;
 }
 
 void EnergyVad::update(const int16_t *samples,
@@ -167,6 +183,88 @@ void EnergyVad::update(const int16_t *samples,
 
     const uint32_t now = millis();
 
+    // ========================================================
+    // 第四步（OP-4D.8B）：噪声底跟踪
+    //
+    // 非对称一阶整数跟踪：
+    //   下降快（Δ/8，τ≈0.26 s）：环境变安静时迅速跟随
+    //   上升慢（Δ/64，τ≈2.0 s）：只接受低于启动阈值的帧抬升，
+    //                            语音帧（rms >= startThreshold）完全不抬
+    //   SPEAK 中上升每次最多 +1（≈31/s），
+    //   防止持续语音 / 背景噪音把噪声底拉到语音量级，
+    //   导致结束后阈值虚高、句尾无法结束。
+    // ========================================================
+
+    if (!_noiseReady) {
+
+        // 冷启动：以首块 RMS 为初值
+        _noiseFloor = rms;
+        _noiseReady = true;
+
+    } else if (rms < _noiseFloor) {
+
+        // 快速下降
+        uint32_t diff =
+            _noiseFloor - rms;
+
+        uint32_t step =
+            diff / NOISE_DOWN_DIV;
+
+        if (step == 0) {
+            step = 1;
+        }
+
+        if (step > diff) {
+            step = diff;
+        }
+
+        _noiseFloor -= step;
+
+    } else if (rms < _rmsThreshold) {
+
+        // 缓慢上升（仅非语音帧参与）
+        uint32_t diff =
+            rms - _noiseFloor;
+
+        uint32_t step =
+            diff / NOISE_UP_DIV;
+
+        if (_state == VAD_SPEAK) {
+
+            // SPEAK 中上升速率极小，最多 +1/块（0 则不动）
+            if (step > NOISE_SPEAK_UP_MAX) {
+                step = NOISE_SPEAK_UP_MAX;
+            }
+
+        } else if (step == 0) {
+
+            step = 1;
+        }
+
+        if (step > diff) {
+            step = diff;
+        }
+
+        _noiseFloor += step;
+
+    } else {
+
+        // rms >= startThreshold：语音帧，噪声底保持不动
+    }
+
+    // ========================================================
+    // 第五步（OP-4D.8B）：刷新自适应结束阈值
+    //
+    //   endThreshold = max(DEFAULT_END_FLOOR, noiseFloor * K_END)
+    // ========================================================
+
+    _endThreshold =
+        (uint32_t)((float)_noiseFloor * K_END);
+
+    if (_endThreshold < DEFAULT_END_FLOOR) {
+        _endThreshold = DEFAULT_END_FLOOR;
+    }
+
     const bool aboveStart =
         (rms >= _rmsThreshold);
 
@@ -174,7 +272,7 @@ void EnergyVad::update(const int16_t *samples,
         (rms >= _endThreshold);
 
     // ========================================================
-    // 状态机
+    // 第六步：状态机
     // ========================================================
 
     switch (_state) {
@@ -192,9 +290,12 @@ void EnergyVad::update(const int16_t *samples,
                     _triggerMs = now;
 
                     Serial.printf(
-                        "[vad] candidate start rms=%u threshold=%u\n",
+                        "[vad] candidate start rms=%u threshold=%u "
+                        "noise=%u endThr=%u\n",
                         (unsigned)rms,
-                        (unsigned)_rmsThreshold
+                        (unsigned)_rmsThreshold,
+                        (unsigned)_noiseFloor,
+                        (unsigned)_endThreshold
                     );
                 }
 
@@ -203,12 +304,16 @@ void EnergyVad::update(const int16_t *samples,
 
                     _state = VAD_SPEAK;
 
-                    _lastVoiceMs = now;
+                    _lastVoiceMs  = now;
+                    _speakStartMs = now;
 
                     Serial.printf(
-                        "[vad] SPEAK rms=%u start=%u end=%u\n",
+                        "[vad] SPEAK rms=%u start=%u end=%u "
+                        "noise=%u endThr=%u\n",
                         (unsigned)rms,
                         (unsigned)_rmsThreshold,
+                        (unsigned)_endThreshold,
+                        (unsigned)_noiseFloor,
                         (unsigned)_endThreshold
                     );
                 }
@@ -228,6 +333,30 @@ void EnergyVad::update(const int16_t *samples,
         // ----------------------------------------------------
         case VAD_SPEAK:
 
+            // ----------------------------------------------
+            // 最长录音兜底（OP-4D.8B）
+            //
+            // SPEAK 持续超过 MAX_RECORD_MS 时强制结束，
+            // 避免任何场景下会话无限延长。
+            // ----------------------------------------------
+            if (_speakStartMs != 0 &&
+                (now - _speakStartMs) >= MAX_RECORD_MS) {
+
+                _state = VAD_END;
+
+                Serial.printf(
+                    "[vad] END rms=%u silence=%ums noise=%u "
+                    "endThr=%u reason=maxlen dur=%ums\n",
+                    (unsigned)rms,
+                    (unsigned)_silenceMs,
+                    (unsigned)_noiseFloor,
+                    (unsigned)_endThreshold,
+                    (unsigned)(now - _speakStartMs)
+                );
+
+                break;
+            }
+
             if (aboveEnd) {
 
                 // 只要 RMS 还高于结束阈值，
@@ -245,9 +374,13 @@ void EnergyVad::update(const int16_t *samples,
                     _state = VAD_END;
 
                     Serial.printf(
-                        "[vad] END rms=%u silence=%ums\n",
+                        "[vad] END rms=%u silence=%ums noise=%u "
+                        "endThr=%u reason=silence dur=%ums\n",
                         (unsigned)rms,
-                        (unsigned)_silenceMs
+                        (unsigned)_silenceMs,
+                        (unsigned)_noiseFloor,
+                        (unsigned)_endThreshold,
+                        (unsigned)(now - _speakStartMs)
                     );
                 }
             }
@@ -267,7 +400,51 @@ void EnergyVad::update(const int16_t *samples,
 
             _triggerMs = 0;
             _lastVoiceMs = 0;
+            _speakStartMs = 0;
 
             break;
+    }
+
+    // ========================================================
+    // 第七步（OP-4D.8B）：噪声底统计
+    //
+    // 每 30 s 打印一行：
+    //   [vad] noise=<min/avg/max> endThr=<n>
+    // ========================================================
+
+    if (_statWindowStart == 0) {
+        _statWindowStart = now;
+    }
+
+    if (_noiseFloor < _statNoiseMin) {
+        _statNoiseMin = _noiseFloor;
+    }
+
+    if (_noiseFloor > _statNoiseMax) {
+        _statNoiseMax = _noiseFloor;
+    }
+
+    _statNoiseSum += (uint64_t)_noiseFloor;
+    _statCount++;
+
+    if (now - _statWindowStart >= VAD_STAT_WINDOW_MS) {
+
+        const uint32_t avg =
+            (uint32_t)(_statNoiseSum /
+                       (uint64_t)(_statCount ? _statCount : 1));
+
+        Serial.printf(
+            "[vad] noise=%u/%u/%u endThr=%u\n",
+            (unsigned)_statNoiseMin,
+            (unsigned)avg,
+            (unsigned)_statNoiseMax,
+            (unsigned)_endThreshold
+        );
+
+        _statWindowStart = now;
+        _statNoiseMin    = 0xFFFFFFFFu;
+        _statNoiseMax    = 0;
+        _statNoiseSum    = 0;
+        _statCount       = 0;
     }
 }

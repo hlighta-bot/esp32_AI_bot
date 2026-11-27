@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:06:20.112",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 266604,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 8.33,
+ "pcm_bytes": 266560,
+ "declared_bytes": 266560,
+ "asr_text": "下一位人胸五官条件都很优秀怕行为调一下做款测费油头皮肤贵于休弦可以来一套篮"
+}

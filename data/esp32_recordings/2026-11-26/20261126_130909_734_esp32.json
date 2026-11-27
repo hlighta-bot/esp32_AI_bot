@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T13:09:09.734",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58592,
+ "wav_bytes": 192492,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 6.01,
+ "pcm_bytes": 192448,
+ "declared_bytes": 192448,
+ "asr_text": "(你不要緊)(你不要緊)(你不要緊)"
+}

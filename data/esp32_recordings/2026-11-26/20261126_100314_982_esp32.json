@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T10:03:14.982",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 65110,
+ "wav_bytes": 94444,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.95,
+ "pcm_bytes": 94400,
+ "declared_bytes": 94400,
+ "asr_text": "因此, 它是一種動作, 它是一種動作"
+}

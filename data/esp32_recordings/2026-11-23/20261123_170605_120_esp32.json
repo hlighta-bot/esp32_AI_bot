@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-23T17:06:05.120",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 50313,
+ "wav_bytes": 57518,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.8,
+ "pcm_bytes": 57474,
+ "declared_bytes": 57474,
+ "asr_text": "那里有什么草草"
+}

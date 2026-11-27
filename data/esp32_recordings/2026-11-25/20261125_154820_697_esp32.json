@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:48:20.697",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 130580,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.08,
+ "pcm_bytes": 130536,
+ "declared_bytes": 130536,
+ "asr_text": "我一般的嘉義都只畫過了一枚,他其實剛才是用吞了的,早就沒穿雙的行李,你偷點"
+}

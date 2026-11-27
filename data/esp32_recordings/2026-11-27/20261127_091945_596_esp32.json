@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:19:45.596",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 431980,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.5,
+ "pcm_bytes": 431936,
+ "declared_bytes": 431936,
+ "asr_text": "接著接著後有時間夾到這個東西了,所以請大家去看外面"
+}

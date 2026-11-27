@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:24:42.481",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 469868,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 14.68,
+ "pcm_bytes": 469824,
+ "declared_bytes": 469824,
+ "asr_text": "从这个意思其实说培养这个人的理解能力能推到国际的回忆"
+}

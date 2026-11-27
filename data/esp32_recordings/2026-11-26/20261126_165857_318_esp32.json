@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T16:58:57.318",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 260716,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 8.15,
+ "pcm_bytes": 260672,
+ "declared_bytes": 260672,
+ "asr_text": "可能今天動了本機的服務法很嚴重的一樣"
+}

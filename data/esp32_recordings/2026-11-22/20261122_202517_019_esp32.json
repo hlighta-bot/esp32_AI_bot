@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-22T20:25:17.019",
+ "source": "esp32",
+ "client_ip": "127.0.0.1",
+ "client_port": 55555,
+ "wav_bytes": 7,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.0,
+ "pcm_bytes": 128,
+ "declared_bytes": 128,
+ "asr_text": "小马小马"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:13:06.042",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 15458,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.48,
+ "pcm_bytes": 15414,
+ "declared_bytes": 15414,
+ "asr_text": "(拍攝)"
+}

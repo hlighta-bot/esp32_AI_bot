@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:32:28.992",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63634,
+ "wav_bytes": 430444,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.45,
+ "pcm_bytes": 430400,
+ "declared_bytes": 430400,
+ "asr_text": "不是日本为什么日本都不理为什么他会急急啊有你将我和人家拆除了一家的"
+}

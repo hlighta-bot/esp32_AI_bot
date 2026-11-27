@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:04:23.745",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 427244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.35,
+ "pcm_bytes": 427200,
+ "declared_bytes": 427200,
+ "asr_text": "等你功力好 懂行业受语赶紧帮我们写片专业称诉把插评测了韩律议几符识目的版"
+}

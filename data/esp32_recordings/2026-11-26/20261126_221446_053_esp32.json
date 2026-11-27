@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:14:46.053",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 370156,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 11.57,
+ "pcm_bytes": 370112,
+ "declared_bytes": 370112,
+ "asr_text": "有些人有些人有些人有些人有些人有些人有些人有些人有些人"
+}

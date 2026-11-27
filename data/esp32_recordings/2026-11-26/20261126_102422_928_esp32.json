@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T10:24:22.928",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58140,
+ "wav_bytes": 24364,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.76,
+ "pcm_bytes": 24320,
+ "declared_bytes": 24320,
+ "asr_text": "我們變成"
+}

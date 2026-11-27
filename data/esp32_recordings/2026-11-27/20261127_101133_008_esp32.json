@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T10:11:33.008",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 401644,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 12.55,
+ "pcm_bytes": 401600,
+ "declared_bytes": 401600,
+ "asr_text": "我會覺得這次的時間很難"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:25:11.069",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 312556,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 9.77,
+ "pcm_bytes": 312512,
+ "declared_bytes": 312512,
+ "asr_text": "我们在中国来讲话其实大肯定到特朗普充的大门的时候很少了"
+}

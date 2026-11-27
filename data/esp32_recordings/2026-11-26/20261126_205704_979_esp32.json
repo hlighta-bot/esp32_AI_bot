@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T20:57:04.979",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 64627,
+ "wav_bytes": 326892,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 10.21,
+ "pcm_bytes": 326848,
+ "declared_bytes": 326848,
+ "asr_text": "你不要嚇死我,不要嚇死我,不要嚇死我,不要嚇死我,不要嚇死我"
+}

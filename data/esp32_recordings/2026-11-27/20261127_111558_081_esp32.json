@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:15:58.081",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.67,
+ "pcm_bytes": 437312,
+ "declared_bytes": 437312,
+ "asr_text": "天安那梅西梅沸的傻笑,天赋堂这老脸算是被踩在地上磨擦,碎的连扎都不胜了。"
+}

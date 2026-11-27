@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T09:07:59.394",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51991,
+ "wav_bytes": 57192,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.79,
+ "pcm_bytes": 57148,
+ "declared_bytes": 57148,
+ "asr_text": "我可以拿給你給你給你給我"
+}

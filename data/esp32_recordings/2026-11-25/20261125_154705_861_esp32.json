@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:47:05.861",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 89026,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.78,
+ "pcm_bytes": 88982,
+ "declared_bytes": 88982,
+ "asr_text": "你可主席那你们最后万稍里有完了主席"
+}

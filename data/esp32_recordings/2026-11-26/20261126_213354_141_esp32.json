@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:33:54.141",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63634,
+ "wav_bytes": 431980,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.5,
+ "pcm_bytes": 431936,
+ "declared_bytes": 431936,
+ "asr_text": "然后这边有个不就跟你说这个他呢这个要不如说他那点不如说嘛"
+}

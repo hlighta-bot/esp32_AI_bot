@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:47:14.908",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 51120,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.6,
+ "pcm_bytes": 51076,
+ "declared_bytes": 51076,
+ "asr_text": "你往前往上一头发"
+}

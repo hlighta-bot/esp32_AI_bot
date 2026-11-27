@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-23T11:46:46.916",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54882,
+ "wav_bytes": 15148,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.47,
+ "pcm_bytes": 15104,
+ "declared_bytes": 15104,
+ "asr_text": "( 字幕:J Chong )"
+}

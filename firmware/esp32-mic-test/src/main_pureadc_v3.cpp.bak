@@ -1,0 +1,57 @@
+/*
+ * PURE ADC v3 —— 四脚只读监测（纯采样，不做任何 pinMode / 上下拉切换）
+ * 用途：定位焊盘脱落/虚焊发生在模块侧还是开发板侧。
+ * 使用方法：把 OUT 线依次插到 GPIO1 / GPIO2 / GPIO4 / GPIO5，
+ *          只有"被插的脚"会显示高偏置 + 大 span，其余为浮空低值。
+ * 串口 921600，每约 1.2 秒输出一轮。
+ */
+#include <Arduino.h>
+
+static const int N = 1500;
+static const int BUCKETS = 8;
+static const int PINS[] = {1, 2, 4, 5};
+static const int NPINS = 4;
+
+void setup() {
+  Serial.begin(921600);
+  delay(500);
+  analogReadResolution(12);
+  analogSetAttenuation(ADC_11db);
+  Serial.println();
+  Serial.println("=== PURE ADC v3 (read-only, no pull-up/down) ===");
+  Serial.println("hist buckets: [0-511][512-1023][1024-1535][1536-2047][2048-2559][2560-3071][3072-3583][3584-4095]  unit=%");
+  Serial.println();
+}
+
+void loop() {
+  Serial.println("--------------------------------------------------------");
+  for (int k = 0; k < NPINS; k++) {
+    int pin = PINS[k];
+    long sum = 0;
+    int mn = 4095, mx = 0, zeroCnt = 0;
+    int hist[BUCKETS];
+    for (int i = 0; i < BUCKETS; i++) hist[i] = 0;
+
+    for (int i = 0; i < N; i++) {
+      int r = analogRead(pin);
+      sum += r;
+      if (r < mn) mn = r;
+      if (r > mx) mx = r;
+      if (r <= 2) zeroCnt++;
+      int b = r >> 9;
+      if (b >= BUCKETS) b = BUCKETS - 1;
+      hist[b]++;
+      delayMicroseconds(60);
+    }
+
+    float avg = (float)sum / N;
+    float pz = 100.0f * zeroCnt / N;
+    Serial.printf("GPIO%-2d avg=%6.1f [%4d..%4d] span=%4d dead0=%5.1f%%  hist:",
+                  pin, avg, mn, mx, mx - mn, pz);
+    for (int i = 0; i < BUCKETS; i++) {
+      Serial.printf(" %4.1f", 100.0f * hist[i] / N);
+    }
+    Serial.println();
+  }
+  delay(600);
+}

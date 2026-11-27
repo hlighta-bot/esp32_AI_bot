@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:42:26.806",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 62336,
+ "wav_bytes": 187756,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.87,
+ "pcm_bytes": 187712,
+ "declared_bytes": 187712,
+ "asr_text": "去了沙龍碰到了很多人"
+}

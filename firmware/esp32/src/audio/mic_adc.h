@@ -7,7 +7,7 @@
 // 当前 PlatformIO 使用 Arduino-ESP32 / ESP-IDF
 //
 // 关键处理链：
-//   1. ADC 约 50 kS/s，12-bit unsigned
+//   1. ADC Continuous (legacy) DMA 连续采样 50 kS/s，12-bit unsigned
 //   2. 去直流偏置
 //   3. 一阶低通
 //   4. 50 kHz → 16 kHz 重采样
@@ -66,6 +66,34 @@
 // 6554 / 8192 ≈ 0.8
 #define MIC_LP_ALPHA_FIXED    6554
 
+// ------------------------------------------------------------
+// [OP-4D.3B] 自适应重采样参数
+//
+// 重采样步进与抗混叠系数由实测输入率动态推导，
+// 不再硬编码 20971（= 0.32 倍固定降采样）。
+// ------------------------------------------------------------
+
+#define MIC_RESAMPLE_Q16           65536u   // Q16 定点基准
+#define MIC_STEP_Q16_MIN           8192u    // 下限：0.125 源样本/输出（输入率 >= 2 kHz）
+#define MIC_STEP_Q16_MAX           262144u  // 上限：4 源样本/输出（输入率 <= 64 kHz）
+
+// [OP-4D.4B.2 P1-4] 估算上下限与 Q16 step 上下限统一
+//
+//   step  = fs_in * 65536 / 16000
+//   fs_in = step * 16000 / 65536
+//
+//   step_min =   8192 -> fs_in =  2000 Hz
+//   step_max = 262144 -> fs_in = 64000 Hz
+//
+// 4B 旧值 MIN=8000 / MAX=96000 与 step 上下限**不一致**：
+//   96000 Hz 估算出的 step = 393216 被静默限幅到 262144（<-> 64000 Hz），
+//   即 64~96 kHz 区间既被标记为 est、又被悄然不声地欠采样 1.5 倍。
+// 现按 step 上下限反解，两侧严格同源；mic_adc.cpp 内有 static_assert 校验。
+#define MIC_FS_IN_EST_MIN_HZ       2000u    // = MIC_STEP_Q16_MIN * 16000 / 65536
+#define MIC_FS_IN_EST_MAX_HZ       64000u   // = MIC_STEP_Q16_MAX * 16000 / 65536
+#define MIC_RATE_WIN_SAMPLES       8192u    // 常规观测窗口
+#define MIC_AA_CUTOFF_HZ           7200u    // 抗混叠截止频率（低于 8 kHz 留余量）
+
 // ============================================================
 // DC 偏置跟踪
 // ============================================================
@@ -78,6 +106,120 @@
 
 // 每 2 ms 读取一批 ADC
 #define MIC_POLL_US           2000
+
+// ============================================================
+// ADC Continuous (legacy) DMA 配置  [OP-4A]
+// ============================================================
+
+// 目标 ADC 采样率
+// [OP-4D.6A] 50000 -> 16000：ADC 直接请求 16 kHz，
+//            与 MIC_TARGET_SAMPLE_HZ 相同，重采样步进天然退化为 1:1
+//            （_stepQ16 = 16000 * 65536 / 16000 = 65536）。
+//            注：@16 kHz 时本宏的"82 ms"换算注释变为 16384/(16000*4)=256 ms，
+//            但 MIC_DMA_STORE_BYTES / MIC_DMA_INTR_BYTES 本次按要求保持 16384/1024 不变。
+#define MIC_DMA_SAMPLE_HZ     16000
+
+// ADC 转换位宽（TYPE2 支持 12 bit）
+#define MIC_DMA_BIT_WIDTH     12
+
+// 驱动 ring buffer 容量（字节）
+//   50000 Hz × 4 B/sample × 82 ms ≈ 16384 B
+#define MIC_DMA_STORE_BYTES   16384
+
+// 每次转换中断搬运的字节数
+//   SDK 语义为"字节数"，不是样本数
+#define MIC_DMA_INTR_BYTES    1024
+
+// 单次 adc_digi_read_bytes 读取上限（字节）
+//   必须是 4 的倍数（TYPE2 每样本 4 字节）
+#define MIC_DMA_READ_BYTES    4096
+
+// 单次读取阻塞上限（ms）
+//   0 = 不等待，避免拖慢主循环
+#define MIC_DMA_READ_TIMEOUT_MS  0
+
+// ------------------------------------------------------------
+// [OP-4D.6B] 单圈读取循环上限
+//
+// 一次 readRawBatch() 最多连续读取 MIC_DMA_READ_LOOP_MAX 次，
+// 直到 got==0（读空）或 rc==ESP_ERR_TIMEOUT（无数据）为止。
+// ------------------------------------------------------------
+#define MIC_DMA_READ_LOOP_MAX     8u
+
+// DMA 统计日志输出周期（ms）
+#define MIC_DMA_STAT_LOG_MS   30000
+
+// ============================================================
+// [OP-4D.4B] 输入率观测窗口（时间优先触发 + 不可信窗口丢弃）
+// ============================================================
+
+// 稳态窗的墙钟上限（微秒）
+// 首窗不再用这里的值：首窗门槛已改为 MIC_RATE_FIRST_MIN_SAMPLES / MIC_RATE_FIRST_MIN_US
+#define MIC_RATE_WIN_US           500000u
+
+// 窗口可信度下限
+#define MIC_RATE_MIN_DT_US        1000u
+#define MIC_RATE_WIN_MIN_SAMPLES  256u
+
+// 数据停滞上限 = DMA ring 满容量时间
+// MIC_DMA_STORE_BYTES / (MIC_DMA_SAMPLE_HZ * 4) ≈ 81.92 ms @50 kHz
+// 超过即说明停滞期间 ring 必然写满过，溢出批次不可恢复
+// [4B 自检修正] 判据对象是"距最近一次有效数据的时长 / 窗口内最大间断"，
+// **不是**窗口总跨度 —— 窗口本身可以合法地长于 80 ms
+// （稳态目标 8192 样本 ≈ 164 ms，时间门槛 500 ms）
+#define MIC_RATE_MAX_GAP_US       80000u
+
+// 速率来源标记（用于日志区分名义值 / 观测值）
+#define MIC_RATE_SRC_NOMINAL      0u
+#define MIC_RATE_SRC_ESTIMATED    1u
+
+// ============================================================
+// [OP-4D.4B.2] 首窗可信门槛 / 异常隔离期 / 估算更新策略
+// ============================================================
+
+// --- P1-1 首窗双门槛（样本数 AND 观测时长）---
+// 4B 首窗只要 1024 样本（50 kHz 下 20.5 ms），比 DMA 排空过程还短，
+// 启动积压的“正常态 + 额外排空量”会直接被当成真实采样率。
+// 现要求两者同时满足，且首窗起点必须在启动隔离期结束之后。
+#define MIC_RATE_FIRST_MIN_SAMPLES   256u     // 首窗最小样本数
+#define MIC_RATE_FIRST_MIN_US        100000u  // 首窗最小观测时长 100 ms
+
+// --- P1-2 异常恢复隔离期 ---
+// 启动隔离：DMA 启动到首次 poll 之间 ring 可能已积压（排空约 8 ms），
+// 留 100 ms 余量保证首窗不含排空数据。
+#define MIC_RATE_QUAR_START_US       100000u
+// 异常（阻塞/溢出/积压）后的隔离时长：
+//   ring 满容量 16384 B = 4096 样本 ~ 81.92 ms @50 kHz，
+//   排空上限 = 4096 / 1024 样本每 poll ~ 4 poll ~ 8 ms，
+//   300 ms 约为最坏排空时长的 37 倍，确保尾包落在隔离期内。
+#define MIC_RATE_QUAR_US             300000u
+// 连续读满次数阈值（ring 积压代理指标）
+#define MIC_RATE_BACKLOG_FULL_STREAK 2u
+
+// --- P1-3 估算更新策略 ---
+// 稳态小幅波动：1/4 EMA（与 3B 一致）
+// 连续同向明显偏离：直接跟随（快速修正）
+#define MIC_RATE_TREND_DEV_PCT       200u   // 单位 0.01%（200 = 2.00%）视为“明显偏离”
+#define MIC_RATE_TREND_WINS          3u     // 连续同向明显偏离窗口数
+#define MIC_RATE_STEP_DEADBAND_PCT   150u   // step 重算死区，单位 0.01%（150 = 1.50%）
+
+// ------------------------------------------------------------
+// [OP-4D.6A] 重采样 1:1 直采旁路开关（本阶段唯一回退点）
+//
+//   1 = 旁路：不调用自适应输入率估算，不进入 quarantine；
+//       _stepQ16 保持构造函数初值 65536（= 1.0，输入样本与输出样本
+//       一一对应），抗混叠一阶低通保持直通（_aaAlpha = 8192）。
+//       OP-4D.3B / 4B.2 的自适应逻辑**全部保留**在 updateInputRate()
+//       的 #else 分支中，未删除任何代码。
+//   0 = 恢复自适应重采样（行为与改动前完全一致）。
+//
+//   回退方法：仅把下一行中的 1 改回 0，重新构建即可。
+//   （用 #ifndef 包裹，便于构建时 -DMIC_RESAMPLE_BYPASS_1TO1=0 覆盖）
+// ------------------------------------------------------------
+#ifndef MIC_RESAMPLE_BYPASS_1TO1
+#define MIC_RESAMPLE_BYPASS_1TO1   1
+#endif
+
 
 
 class MicAdc {
@@ -163,6 +305,45 @@ private:
 
     void readRawBatch();
 
+    // [OP-4D.6B] 处理一次读取拿到的有效字节（got > 0），由 readRawBatch() 的读取循环调用。
+    void processRawChunk(uint32_t got);
+
+    // --------------------------------------------------------
+    // 单样本处理
+    //
+    // 由 DMA 数据块解析出原始 ADC 值后逐个调用。
+    // 去 DC / 一阶低通 / 重采样 / 软件增益 / Ring Buffer
+    // 的顺序与参数与原轮询实现完全一致。
+    // --------------------------------------------------------
+
+    void processSample(int raw);
+
+    // [OP-4D.3B] 重采样子步骤
+    void pushPcm(int32_t value);
+
+    // [OP-4D.3B / 4B.2] 输入率观测
+    void updateInputRate();
+    void applyInputRate();
+
+    // [OP-4D.4B.2] 观测窗口与隔离期辅助
+    void resetRateWindow(uint32_t nowUs);
+    // [OP-4D.4B.4 D1] 中断连续趋势链（不可信窗口 / 隔离 / 首次可信估算 / 跟随生效）
+    void resetRateTrend();
+
+    void enterRateQuarantine(uint32_t nowUs, uint32_t durUs);
+
+    // --------------------------------------------------------
+    // 启动 ADC Continuous (legacy) DMA
+    // --------------------------------------------------------
+
+    bool dmaStart();
+
+    // --------------------------------------------------------
+    // 低频输出 DMA 统计
+    // --------------------------------------------------------
+
+    void logDmaStats();
+
 
 private:
 
@@ -180,10 +361,39 @@ private:
     size_t _outCount;
 
     // --------------------------------------------------------
-    // 重采样相位
+    // [OP-4D.3B] 自适应重采样状态
+    //
+    // _stepQ16 : 每个 16 kHz 输出样本对应的源样本间隔（Q16）
+    //            < 65536 上采样，> 65536 降采样
+    // _relQ16  : 下一个输出点相对"上一个输入样本"的位置（Q16）
     // --------------------------------------------------------
 
-    uint32_t _phaseAcc;
+    uint32_t _stepQ16;
+    int32_t  _relQ16;
+    int16_t  _prevIn;
+    bool     _havePrev;
+
+    // --------------------------------------------------------
+    // [OP-4D.3B] 输入率观测（墙钟 + 连续样本计数）
+    // --------------------------------------------------------
+
+    uint32_t _fsInEst;
+    uint32_t _rateWinStartUs;
+    uint32_t _rateWinBaseSamples;
+    uint32_t _rateUpdates;
+
+    // --------------------------------------------------------
+    // [OP-4D.3B] 抗混叠一阶低通（仅降采样启用）
+    // --------------------------------------------------------
+
+    int32_t  _aaAlpha;
+    int32_t  _aaState;
+
+    // --------------------------------------------------------
+    // [OP-4D.3B] PCM 产出计数（与应用层消费计数 _statSamples 区分）
+    // --------------------------------------------------------
+
+    uint32_t _statPcmOut;
 
     // --------------------------------------------------------
     // DC 偏置跟踪
@@ -210,6 +420,17 @@ private:
     uint32_t _lastPollUs;
 
     // --------------------------------------------------------
+    // [OP-4D.6B] poll 相邻调用最大间隔观测（微秒）
+    //
+    // 语义：上一次真正执行读取的 poll 与本次 poll 的墙钟间隔。
+    // 每次输出 [mic] dma 行后清零。
+    // --------------------------------------------------------
+
+    uint32_t _lastPollEnterUs;     // 上一次 poll 实际读取时刻（micros）
+    uint32_t _pollMaxGapUs;        // 相邻两次 poll 的最大间隔（micros）
+    uint8_t  _pollGapInit;         // 1 = 已记录首个 poll 时刻（首圈不计间隔）
+
+    // --------------------------------------------------------
     // ADC 是否已经初始化
     // --------------------------------------------------------
 
@@ -220,6 +441,66 @@ private:
     // --------------------------------------------------------
 
     int _gpio;
+
+    // --------------------------------------------------------
+    // ADC Continuous DMA 状态 [OP-4A]
+    // --------------------------------------------------------
+
+    bool _dmaInitialized;
+    bool _dmaStarted;
+    bool _dmaUnknown;
+
+    // --------------------------------------------------------
+    // TYPE2 原始数据块（每条记录 4 字节）
+    // --------------------------------------------------------
+
+    uint32_t _dmaBuf[MIC_DMA_READ_BYTES / 4];
+
+    // --------------------------------------------------------
+    // DMA 统计计数器
+    // --------------------------------------------------------
+
+    uint32_t _statReadOk;          // 成功读到数据块
+    uint32_t _statTimeout;         // 超时 / 无数据
+    uint32_t _statInvalidState;    // ESP_ERR_INVALID_STATE
+    uint32_t _statOtherErr;        // 其他错误码
+    uint32_t _statNonMult4;        // 非 4 字节对齐长度
+    uint32_t _statInvalidChannel;  // unit / channel 与预期不符
+    uint32_t _statInvalidSample;   // 原始值越界
+    uint32_t _statOverflow;        // ring buffer 溢出
+    uint32_t _statRecover;         // [OP-4D.6B] 0x103 自愈成功次数（stop+start 均 OK）
+    uint32_t _statSamples;         // 已处理 TYPE2 记录数
+    uint32_t _statLastLogMs;       // 上次统计日志时间
+    uint32_t _rateWinDrops;            // 窗口被丢弃次数（超长/溢出/积压）
+    uint32_t _rateWinShort;            // 时间到但样本数不足下限
+    uint32_t _rateWinBaseOverflow;     // 窗口起点的溢出计数快照
+    uint32_t _readFullStreak;          // 连续读满 MIC_DMA_READ_BYTES 的次数
+    uint32_t _lastDataUs;              // 最近一次读到数据的 micros()（与窗口锚点同源）
+    uint32_t _winMaxGapUs;             // 本窗口内出现过的最大数据间断（micros）
+    uint32_t _lastRc;                  // 最近一次 adc_digi_read_bytes 返回码
+    uint32_t _lastGot;                 // 最近一次 got（字节）
+    uint8_t  _rateSource;              // 当前 _fsInEst 的来源标记
+    uint8_t  _rateInitDone;            // 名义比初始化是否已完成
+
+    // --------------------------------------------------------
+    // [OP-4D.4B.2] 隔离期 / 可信状态 / 趋势加速 / 限幅标记
+    //
+    // 全部在构造函数初始化列表中显式赋值，
+    // 不依赖全局静态存储区零初始化。
+    // --------------------------------------------------------
+
+    uint8_t  _quarActive;              // 1 = 处于异常恢复隔离期（不更新估算）
+    uint32_t _quarUntilUs;             // 隔离期结束时刻（micros）
+    uint32_t _cleanWinStreak;          // 连续已提交的可信窗口数
+    uint32_t _rateQuarEnter;           // 进入隔离期次数
+    uint32_t _rateQuarEnd;             // 隔离期正常结束次数
+    uint32_t _rateWinRange;            // 估算值超出上下限而被限幅的窗口数
+    int8_t   _trendDir;                // 连续偏离方向：+1 上 / -1 下 / 0 无
+    uint32_t _trendCount;              // 连续同向明显偏离窗口计数
+    uint32_t _trendRefFs;              // 上一次计入趋势的窗口原始估算（一致性判据）
+    uint8_t  _fsClamp;                 // fs 估算值限幅状态：0 无 / 1 下限 / 2 上限
+    uint8_t  _stepClamp;               // Q16 step 限幅状态：0 无 / 1 下限 / 2 上限
+    uint32_t _fsRawLast;               // 最近一次未限幅的原始估算值（日志用）
 };
 
 #endif  // MIC_ADC_H

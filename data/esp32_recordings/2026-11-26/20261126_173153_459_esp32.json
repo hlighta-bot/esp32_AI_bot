@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:31:53.459",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 232556,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 7.27,
+ "pcm_bytes": 232512,
+ "declared_bytes": 232512,
+ "asr_text": "那是那方旺的地方 也没事吧那是那方旺的地方"
+}

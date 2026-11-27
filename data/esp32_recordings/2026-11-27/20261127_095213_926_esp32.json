@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:52:13.926",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 312044,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 9.75,
+ "pcm_bytes": 312000,
+ "declared_bytes": 312000,
+ "asr_text": "啊 速度是太...啊 太速度是太速度"
+}

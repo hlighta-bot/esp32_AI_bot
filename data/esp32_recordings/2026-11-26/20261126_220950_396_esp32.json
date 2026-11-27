@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:09:50.396",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 432492,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.51,
+ "pcm_bytes": 432448,
+ "declared_bytes": 432448,
+ "asr_text": "其中在自然界的地球上的话子弹出堂以后都是减速的,他不是假出云路啊"
+}

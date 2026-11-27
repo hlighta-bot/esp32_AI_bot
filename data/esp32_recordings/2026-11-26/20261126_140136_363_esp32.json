@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T14:01:36.363",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 57083,
+ "wav_bytes": 50668,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.58,
+ "pcm_bytes": 50624,
+ "declared_bytes": 50624,
+ "asr_text": "今天星星集"
+}

@@ -15,9 +15,8 @@ ESP32 Voice AI - PC 端模块包
 使用示例:
   from tts import TTSEngine
   from send_wav import ESP32Player
-  from config import TTS_VOICE
-
-  tts = TTSEngine(voice=TTS_VOICE)
+  # 引擎与音色均取自 config（默认 edge + zh-CN-YunxiaNeural）
+  tts = TTSEngine()
   wav_bytes = tts.synthesize("你好世界")
 
   player = ESP32Player()

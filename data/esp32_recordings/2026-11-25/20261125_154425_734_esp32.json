@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:44:25.734",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 98744,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.08,
+ "pcm_bytes": 98700,
+ "declared_bytes": 98700,
+ "asr_text": "我跟他同事判斷的大利根據好不會送牌子"
+}

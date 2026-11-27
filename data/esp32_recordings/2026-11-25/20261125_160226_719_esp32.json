@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:02:26.719",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 82628,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.58,
+ "pcm_bytes": 82584,
+ "declared_bytes": 82584,
+ "asr_text": "( 詞:李宗正 曲:李宗正 曲:李宗正"
+}

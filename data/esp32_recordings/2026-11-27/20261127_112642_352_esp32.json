@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:26:42.352",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.67,
+ "pcm_bytes": 437312,
+ "declared_bytes": 437312,
+ "asr_text": "不需要开槽部线,更不需要冲筋打点但精度反而更高,尤其是做柜子的地方"
+}

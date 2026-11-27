@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:05:12.944",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 259180,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 8.1,
+ "pcm_bytes": 259136,
+ "declared_bytes": 259136,
+ "asr_text": "大家,大家,這裏面的感覺是..."
+}

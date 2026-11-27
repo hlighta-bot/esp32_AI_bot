@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:25:41.915",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 380268,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 11.88,
+ "pcm_bytes": 380224,
+ "declared_bytes": 380224,
+ "asr_text": "不愧是说留着情绪来而之说根据事实然后收集证据从哪些方面收集什么样的证据"
+}

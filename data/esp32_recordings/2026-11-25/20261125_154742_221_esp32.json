@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:47:42.221",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 113806,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.56,
+ "pcm_bytes": 113762,
+ "declared_bytes": 113762,
+ "asr_text": "妈妈只能想看我的这么霸净模篮的模式要吃下个鲁子转妈妈来开媒体"
+}

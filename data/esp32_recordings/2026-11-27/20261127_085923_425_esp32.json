@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T08:59:23.425",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63721,
+ "wav_bytes": 187244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.85,
+ "pcm_bytes": 187200,
+ "declared_bytes": 187200,
+ "asr_text": "是改变这个形成了一个产品这个产品解决了以前市场上的一些不满"
+}

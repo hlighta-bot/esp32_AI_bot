@@ -195,11 +195,37 @@ DEFAULT_LLM_ENGINE = os.getenv(
 # TTS 配置
 # ============================================================
 
-TTS_VOICE = "zh-CN-XiaoxiaoNeural"
+# edge 引擎音色：中文男声 Yunxia（zh-CN，中英混读清晰；audio8 音色由 AUDIO8_VOICE 独立配置）
+TTS_VOICE = "zh-CN-YunxiaNeural"
 
 TTS_RATE = "-10%"
 
 TTS_PITCH = "-1Hz"
+
+# ------------------------------------------------------------
+# TTS 引擎选择
+# ------------------------------------------------------------
+# "audio8": 本地 Audio8-TTS 0.1B ONNX（离线，需先启动 8024 服务）
+# "edge":   微软 Edge TTS 在线合成
+# 当前默认：edge（低延迟，RTF≈0.8）
+# 手动切回本地：TTS_ENGINE=audio8 python wifi_server.py（需先起 8024 服务）
+TTS_ENGINE = os.getenv("TTS_ENGINE", "edge")
+
+# 主引擎失败时的回退引擎，设为空字符串则关闭回退；默认 edge 主用，失败回退本地 audio8
+TTS_FALLBACK_ENGINE = os.getenv("TTS_FALLBACK_ENGINE", "audio8")
+
+# Audio8 本地服务（OpenAI 兼容 /v1/audio/speech；也可指向 tts-hub 网关 18084）
+AUDIO8_SERVICE_URL = os.getenv("AUDIO8_SERVICE_URL", "http://127.0.0.1:8024")
+
+AUDIO8_MODEL = os.getenv("AUDIO8_MODEL", "arktts-0.1b")
+
+AUDIO8_VOICE = os.getenv("AUDIO8_VOICE", "en-us-andrew")
+
+# 单次合成超时（秒），CPU 推理较慢，长句需要留足余量
+AUDIO8_TIMEOUT_S = float(os.getenv("AUDIO8_TIMEOUT_S", "300"))
+
+# 单段最大字数，超过则按句切分后拼接
+AUDIO8_MAX_CHARS = int(os.getenv("AUDIO8_MAX_CHARS", "60"))
 
 
 # ============================================================
@@ -212,6 +238,42 @@ RECORD_CHANNELS = 1
 
 RECORD_DEVICE = None
 # None 表示默认输入设备
+
+
+# ============================================================
+# ESP32 上行录音落盘
+# ============================================================
+#
+# 实现见 pc/recording_store.py。
+# 目录结构：
+#   <ESP32_RECORDING_DIR>/<YYYY-MM-DD>/<YYYYmmdd_HHMMSS_mmm>_<来源>.wav
+#   <ESP32_RECORDING_DIR>/<YYYY-MM-DD>/<同名>.json   # 元数据
+#
+# ESP32_RECORDING_SAVE       是否落盘（默认开启）
+# ESP32_RECORDING_DIR        保存根目录（默认项目根 data/esp32_recordings）
+# ESP32_RECORDING_KEEP_DAYS  保留天数（按日期目录清理；<=0 表示不清理）
+#
+
+ESP32_RECORDING_SAVE = os.getenv(
+    "ESP32_RECORDING_SAVE",
+    "1",
+).strip().lower() not in ("0", "false", "no", "off", "")
+
+ESP32_RECORDING_DIR = os.getenv(
+    "ESP32_RECORDING_DIR",
+    str(ROOT_DIR / "data" / "esp32_recordings"),
+)
+
+ESP32_RECORDING_KEEP_DAYS = int(
+    os.getenv("ESP32_RECORDING_KEEP_DAYS", "30")
+)
+
+# 旧行为：把每段录音另存一份 debug_<时间戳>.wav 到进程当前工作目录。
+# 默认关闭，避免工作目录无限增长；需要临时排查时设 DEBUG_WAV_SAVE=1。
+DEBUG_WAV_SAVE = os.getenv(
+    "DEBUG_WAV_SAVE",
+    "0",
+).strip().lower() in ("1", "true", "yes", "on")
 
 
 # ============================================================

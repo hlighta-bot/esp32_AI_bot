@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:18:23.567",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 59015,
+ "wav_bytes": 20428,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.64,
+ "pcm_bytes": 20384,
+ "declared_bytes": 20384,
+ "asr_text": "我去找你"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T18:15:08.465",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51575,
+ "wav_bytes": 70380,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.2,
+ "pcm_bytes": 70336,
+ "declared_bytes": 70336,
+ "asr_text": "全美貓都還我"
+}

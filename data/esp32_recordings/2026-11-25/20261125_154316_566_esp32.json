@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:43:16.566",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 88534,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.77,
+ "pcm_bytes": 88490,
+ "declared_bytes": 88490,
+ "asr_text": "一個黑磁磁有真不及充少的最害怕"
+}

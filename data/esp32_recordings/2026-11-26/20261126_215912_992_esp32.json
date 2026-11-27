@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:59:12.992",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 171756,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.37,
+ "pcm_bytes": 171712,
+ "declared_bytes": 171712,
+ "asr_text": "(都)(你心中的愛不當)"
+}

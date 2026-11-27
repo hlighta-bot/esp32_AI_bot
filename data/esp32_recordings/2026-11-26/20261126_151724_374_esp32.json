@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T15:17:24.374",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53545,
+ "wav_bytes": 126956,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.97,
+ "pcm_bytes": 126912,
+ "declared_bytes": 126912,
+ "asr_text": "说猫要去疼泽给我推荐一下路线"
+}

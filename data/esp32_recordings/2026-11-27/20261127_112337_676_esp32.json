@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:23:37.676",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 213356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 6.67,
+ "pcm_bytes": 213312,
+ "declared_bytes": 213312,
+ "asr_text": "上安的檢討會變成怎樣一場精實害所的演講,下期代你解讀平凡的世界更多精采系統。"
+}

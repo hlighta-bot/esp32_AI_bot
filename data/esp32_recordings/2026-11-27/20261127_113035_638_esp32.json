@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:30:35.638",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55053,
+ "wav_bytes": 89580,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.8,
+ "pcm_bytes": 89536,
+ "declared_bytes": 89536,
+ "asr_text": "天静浪天静浪"
+}

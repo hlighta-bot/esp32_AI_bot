@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:04:39.122",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 430316,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.45,
+ "pcm_bytes": 430272,
+ "declared_bytes": 430272,
+ "asr_text": "我以为是保密的 别人都看不到 别有老实自己"
+}

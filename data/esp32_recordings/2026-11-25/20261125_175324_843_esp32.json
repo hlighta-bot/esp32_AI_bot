@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T17:53:24.843",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 60052,
+ "wav_bytes": 113808,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.56,
+ "pcm_bytes": 113764,
+ "declared_bytes": 113764,
+ "asr_text": "我怕了怎麼聽"
+}

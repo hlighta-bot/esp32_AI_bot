@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:51:43.614",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 62336,
+ "wav_bytes": 156780,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.9,
+ "pcm_bytes": 156736,
+ "declared_bytes": 156736,
+ "asr_text": "说默我要去腾子温玩去学校看看"
+}

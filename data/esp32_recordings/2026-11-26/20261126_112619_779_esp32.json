@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T11:26:19.779",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53473,
+ "wav_bytes": 142444,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.45,
+ "pcm_bytes": 142400,
+ "declared_bytes": 142400,
+ "asr_text": "这个了 先进去说 这来的就放进去 放进去"
+}

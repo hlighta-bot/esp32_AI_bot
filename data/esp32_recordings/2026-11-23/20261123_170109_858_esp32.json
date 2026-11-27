@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-23T17:01:09.858",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 50313,
+ "wav_bytes": 231300,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 7.23,
+ "pcm_bytes": 231256,
+ "declared_bytes": 231256,
+ "asr_text": "我还能接近电影"
+}

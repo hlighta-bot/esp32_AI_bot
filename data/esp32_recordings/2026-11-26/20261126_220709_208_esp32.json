@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:07:09.208",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 433004,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.53,
+ "pcm_bytes": 432960,
+ "declared_bytes": 432960,
+ "asr_text": "之前不有人在比他先好做谁啊"
+}

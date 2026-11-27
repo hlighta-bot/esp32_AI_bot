@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T10:07:58.065",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51996,
+ "wav_bytes": 56044,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.75,
+ "pcm_bytes": 56000,
+ "declared_bytes": 56000,
+ "asr_text": "我跟他聊天上去都不想吃"
+}

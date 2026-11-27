@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:31:55.324",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 433644,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.55,
+ "pcm_bytes": 433600,
+ "declared_bytes": 433600,
+ "asr_text": "我这种人都知道是什么的意思让他给人扣脚来来来来来别怕"
+}

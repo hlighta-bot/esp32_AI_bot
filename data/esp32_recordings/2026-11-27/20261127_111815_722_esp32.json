@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:18:15.722",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 333292,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 10.41,
+ "pcm_bytes": 333248,
+ "declared_bytes": 333248,
+ "asr_text": "如果我們能保住我們自己恐怕很難保住我們全血老為血溫暴的正確路線問題"
+}

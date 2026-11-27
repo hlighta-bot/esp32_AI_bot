@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:29:46.778",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54890,
+ "wav_bytes": 66156,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.07,
+ "pcm_bytes": 66112,
+ "declared_bytes": 66112,
+ "asr_text": "今天天氣怎麼樣"
+}

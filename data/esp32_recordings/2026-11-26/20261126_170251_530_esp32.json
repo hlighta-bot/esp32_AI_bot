@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:02:51.530",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 138092,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.31,
+ "pcm_bytes": 138048,
+ "declared_bytes": 138048,
+ "asr_text": "(你把他丟掉了)"
+}

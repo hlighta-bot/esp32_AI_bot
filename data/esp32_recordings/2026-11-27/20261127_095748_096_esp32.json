@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:57:48.096",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 386668,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 12.08,
+ "pcm_bytes": 386624,
+ "declared_bytes": 386624,
+ "asr_text": "你跟他一人一趟不見了你不想見了你不想見了"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T10:20:14.956",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 413804,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 12.93,
+ "pcm_bytes": 413760,
+ "declared_bytes": 413760,
+ "asr_text": "我自己去换衣服,所以我會放鬆"
+}

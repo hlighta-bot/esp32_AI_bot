@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:11:44.400",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.67,
+ "pcm_bytes": 437312,
+ "declared_bytes": 437312,
+ "asr_text": "这个人又要两天多你安慰自己来都来了平时最安静的同事第一个强走麦克风领导唱起手招合"
+}

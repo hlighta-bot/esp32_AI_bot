@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T17:50:04.998",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 60052,
+ "wav_bytes": 29210,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.91,
+ "pcm_bytes": 29166,
+ "declared_bytes": 29166,
+ "asr_text": "我看你都在看你"
+}

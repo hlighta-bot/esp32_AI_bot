@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:04:22.900",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 110800,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 3.46,
+ "pcm_bytes": 110756,
+ "declared_bytes": 110756,
+ "asr_text": "我看他脑子很毒心"
+}

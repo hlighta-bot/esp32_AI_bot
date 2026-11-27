@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T17:03:07.377",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 265068,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 8.28,
+ "pcm_bytes": 265024,
+ "declared_bytes": 265024,
+ "asr_text": "昨天晚上看那盘也包在这里的一箱了不断油不断给好吃一盘"
+}

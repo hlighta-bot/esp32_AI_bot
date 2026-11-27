@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:11:22.156",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437868,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.68,
+ "pcm_bytes": 437824,
+ "declared_bytes": 437824,
+ "asr_text": "今天还上班我得赶莫班车同时只着旁边的卡拉OK就在这只同一手你嘴上说真不去了脚圈一直"
+}

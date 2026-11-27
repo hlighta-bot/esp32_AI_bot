@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T20:51:36.845",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 64627,
+ "wav_bytes": 235244,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 7.35,
+ "pcm_bytes": 235200,
+ "declared_bytes": 235200,
+ "asr_text": "这种动作真的好想要控制它已经了人家这写的里面这个两块七一符的两符还有很多符"
+}

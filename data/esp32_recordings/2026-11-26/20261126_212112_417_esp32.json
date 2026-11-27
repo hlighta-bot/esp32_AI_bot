@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:21:12.417",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63634,
+ "wav_bytes": 244844,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 7.65,
+ "pcm_bytes": 244800,
+ "declared_bytes": 244800,
+ "asr_text": "我心想你准你对人家的个人解决不了这个问题然后你也不说让我去房子爱情的房子"
+}

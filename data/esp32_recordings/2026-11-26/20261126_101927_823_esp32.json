@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T10:19:27.823",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51996,
+ "wav_bytes": 61228,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.91,
+ "pcm_bytes": 61184,
+ "declared_bytes": 61184,
+ "asr_text": "这就要这个角度"
+}

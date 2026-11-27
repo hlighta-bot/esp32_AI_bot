@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T17:51:38.099",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 60052,
+ "wav_bytes": 50790,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.59,
+ "pcm_bytes": 50746,
+ "declared_bytes": 50746,
+ "asr_text": "有着他笑有很难"
+}

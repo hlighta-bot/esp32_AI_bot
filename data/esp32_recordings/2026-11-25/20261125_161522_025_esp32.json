@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:15:22.025",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 76062,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 2.38,
+ "pcm_bytes": 76018,
+ "declared_bytes": 76018,
+ "asr_text": "我發覺你把你放在我身上"
+}

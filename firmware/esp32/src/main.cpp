@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include "op4d6c_probe.h"   // OP-4D.6C 计时插桩
 #include <driver/i2s.h>
 
 #ifdef FIRMWARE_MODE_WIFI
@@ -302,6 +303,7 @@ bool receiveBytes(
     size_t size
 )
 {
+    op4d6c::Scope _sc_6c_rd(op4d6c::SLOT_NET_RD);
     size_t received = 0;
 
 
@@ -1052,14 +1054,158 @@ bool checkConfigModeButton()
 // loop
 // ============================================================
 
+// ============================================================
+// OP-4D.6C Part2 阶段A：loop() 分段计时插桩实现
+//
+// 只测量与打印，不改变任何业务逻辑与调用顺序。
+// 每 30 秒打印一行 [loop] 并清零；
+// 单次耗时 > 100 ms 立即打印 [slow]（同一环节每秒最多 1 条）。
+// ============================================================
+
+namespace op4d6c {
+
+static uint32_t s_max[SLOT_COUNT] = {0};
+static uint32_t s_lastPrintMs = 0;
+static uint32_t s_lastSlowMs[SLOT_COUNT] = {0};
+
+static const char *const s_name[SLOT_COUNT] = {
+    "display",
+    "wifi",
+    "mic",
+    "upl",
+    "evt",
+    "ser",
+    "delay",
+    "other",
+    "net_run",
+    "net_wr",
+    "net_rd",
+    "net_conn",
+    "total"
+};
+
+void acc(int slot, uint32_t us)
+{
+    if (slot < 0 || slot >= SLOT_COUNT) {
+        return;
+    }
+
+    if (us > s_max[slot]) {
+        s_max[slot] = us;
+    }
+
+    if (us > 100000) {
+        uint32_t nowMs = (uint32_t)millis();
+
+        if (nowMs - s_lastSlowMs[slot] >= 1000) {
+            s_lastSlowMs[slot] = nowMs;
+
+            Serial.printf(
+                "[slow] %s %u at_ms=%u\n",
+                s_name[slot],
+                (unsigned)us,
+                (unsigned)nowMs
+            );
+        }
+    }
+}
+
+// ============================================================
+// OP-4D.9A: 请求状态变化计数
+//
+// 只统计"发给 display_set_state 的请求状态发生变化"的次数，
+// 与 doDraw 实际绘制次数口径不同（display.cpp 内另有 120ms 合并）。
+// ============================================================
+
+static const char* s_lastReqState = nullptr;
+static uint32_t    s_stateChanges  = 0;
+
+static void dispRequest(const char* st)
+{
+    if (s_lastReqState == nullptr || strcmp(s_lastReqState, st) != 0) {
+        s_lastReqState = st;
+        ++s_stateChanges;
+    }
+    display_set_state(st);
+}
+
+void tick()
+{
+    uint32_t nowMs = (uint32_t)millis();
+
+    if (s_lastPrintMs == 0) {
+        s_lastPrintMs = nowMs;
+        return;
+    }
+
+    if (nowMs - s_lastPrintMs < 30000) {
+        return;
+    }
+
+    s_lastPrintMs = nowMs;
+
+    Serial.printf(
+        "[loop] display=%u wifi=%u mic=%u upl=%u evt=%u ser=%u "
+        "delay=%u other=%u net_run=%u net_wr=%u net_rd=%u "
+        "net_conn=%u total=%u\n",
+        (unsigned)s_max[SLOT_DISPLAY],
+        (unsigned)s_max[SLOT_WIFI],
+        (unsigned)s_max[SLOT_MIC],
+        (unsigned)s_max[SLOT_UPL],
+        (unsigned)s_max[SLOT_EVT],
+        (unsigned)s_max[SLOT_SER],
+        (unsigned)s_max[SLOT_DELAY],
+        (unsigned)s_max[SLOT_OTHER],
+        (unsigned)s_max[SLOT_NET_RUN],
+        (unsigned)s_max[SLOT_NET_WR],
+        (unsigned)s_max[SLOT_NET_RD],
+        (unsigned)s_max[SLOT_NET_CONN],
+        (unsigned)s_max[SLOT_TOTAL]
+    );
+
+    // OP-4D.9A: 每 30s 打印请求状态变化次数并清零（沿用现有 30s 节流）
+    Serial.printf("[disp] req_changes=%u\n", (unsigned)s_stateChanges);
+    s_stateChanges = 0;
+
+    for (int i = 0; i < SLOT_COUNT; ++i) {
+        s_max[i] = 0;
+    }
+}
+
+// loop() 整圈计时 + 定时打印（所有 return 路径都会触发析构）
+class LoopScope {
+public:
+    LoopScope() :
+        _t0(now()) {
+    }
+
+    ~LoopScope()
+    {
+        acc(SLOT_TOTAL, now() - _t0);
+        tick();
+    }
+
+private:
+    uint32_t _t0;
+};
+
+} // namespace op4d6c
+
+// ===== OP-4D.6C 插桩（实现段结束）=====
+
 void loop()
 {
+
+    op4d6c::LoopScope _ls_6c;
 
     // LCD: 非阻塞 pump。
     // display_set_state() 会节流并排队最新状态，需本函数每次 loop 驱动
     // 完成实际重绘，避免 pending 状态因后续没有 set_state 调用而滞留。
     // 未 READY 时 display_pump() 立即返回；无 pending 时也立即返回。
+{ uint32_t _t6c_1061 = op4d6c::now();
     display_pump();
+op4d6c::acc(op4d6c::SLOT_DISPLAY, op4d6c::now() - _t6c_1061);
+}
 
 #ifdef FIRMWARE_MODE_WIFI
 
@@ -1094,7 +1240,10 @@ void loop()
 
     if (g_inConfigMode)
     {
+{ uint32_t _t6c_1096 = op4d6c::now();
         g_web.loop();
+op4d6c::acc(op4d6c::SLOT_EVT, op4d6c::now() - _t6c_1096);
+}
         return;
     }
 
@@ -1102,7 +1251,11 @@ void loop()
     // 确保 Wi-Fi 与 TCP 存活
     // ========================================================
 
+{ uint32_t _t6c_1104 = op4d6c::now();
     g_wifi.run();
+op4d6c::acc(op4d6c::SLOT_NET_RUN, op4d6c::now() - _t6c_1104);
+op4d6c::acc(op4d6c::SLOT_WIFI, op4d6c::now() - _t6c_1104);
+}
 
 
     // ========================================================
@@ -1112,7 +1265,10 @@ void loop()
     // 返回，不影响后续语音链路；仅保存/重置/重启时触发动作。
     // ========================================================
 
+{ uint32_t _t6c_1114 = op4d6c::now();
     g_web.loopHTTP();
+op4d6c::acc(op4d6c::SLOT_EVT, op4d6c::now() - _t6c_1114);
+}
 
     // ========================================================
     // Robot Event HTTP 轮询（ESP32-CAM → /robot/event）
@@ -1121,7 +1277,10 @@ void loop()
     // 不阻塞播放。播放由下方 consumePlayTrigger 分支完成。
     // ========================================================
 
+{ uint32_t _t6c_1123 = op4d6c::now();
     g_robotEvent.loop();
+op4d6c::acc(op4d6c::SLOT_EVT, op4d6c::now() - _t6c_1123);
+}
 
     // ========================================================
     // 消费"你好！"播放触发
@@ -1155,15 +1314,26 @@ void loop()
     // ADC 采集
     // ========================================================
 
+{ uint32_t _t6c_1157 = op4d6c::now();
     g_mic.poll();
+op4d6c::acc(op4d6c::SLOT_MIC, op4d6c::now() - _t6c_1157);
+}
 
     // LCD: 麦克风在工作即视为 LISTENING（display_set_state 内部去重）。
     // 未 READY 的 setup 之后不会走这里，故此处仅在正常语音链路触发。
-    display_set_state(DISPLAY_STATE_LISTENING);
+{ uint32_t _t6c_1161 = op4d6c::now();
+    if (!g_uploader.waitingForPlayback()) {
+        op4d6c::dispRequest(DISPLAY_STATE_LISTENING);
+    }
+op4d6c::acc(op4d6c::SLOT_DISPLAY, op4d6c::now() - _t6c_1161);
+}
 
     if (!g_wifi.isConnected())
     {
+{ uint32_t _t6c_1165 = op4d6c::now();
         delay(50);
+op4d6c::acc(op4d6c::SLOT_DELAY, op4d6c::now() - _t6c_1165);
+}
         return;
     }
 
@@ -1183,7 +1353,10 @@ void loop()
     // 因此不会继续产生新的 RECM。
     // ========================================================
 
+{ uint32_t _t6c_1185 = op4d6c::now();
     g_uploader.run();
+op4d6c::acc(op4d6c::SLOT_UPL, op4d6c::now() - _t6c_1185);
+}
 
 
     // ========================================================
@@ -1198,7 +1371,12 @@ void loop()
     // ========================================================
 
     // LCD: 已把音频送出去，等待 PC 侧 ASR/LLM/TTS 回复 → THINKING
-    display_set_state(DISPLAY_STATE_THINKING);
+{ uint32_t _t6c_1200 = op4d6c::now();
+    if (g_uploader.waitingForPlayback()) {
+        op4d6c::dispRequest(DISPLAY_STATE_THINKING);
+    }
+op4d6c::acc(op4d6c::SLOT_DISPLAY, op4d6c::now() - _t6c_1200);
+}
 
     if (g_wifi.available() < 4)
     {
@@ -1256,9 +1434,12 @@ void loop()
         // 完整接收并播放
         // ====================================================
 
+{ uint32_t _t6c_play = op4d6c::now();
         playPCM(
             dataSize
         );
+op4d6c::acc(op4d6c::SLOT_OTHER, op4d6c::now() - _t6c_play);
+}
 
 
 #ifdef FIRMWARE_MODE_WIFI
@@ -1322,7 +1503,10 @@ void loop()
             return;
         }
 
+{ uint32_t _t6c_1324 = op4d6c::now();
         handleServoCommand(payload[0]);
+op4d6c::acc(op4d6c::SLOT_OTHER, op4d6c::now() - _t6c_1324);
+}
 
         return;
     }
@@ -1342,5 +1526,8 @@ void loop()
     );
 
 
+{ uint32_t _t6c_tail = op4d6c::now();
     delay(1);
+op4d6c::acc(op4d6c::SLOT_DELAY, op4d6c::now() - _t6c_tail);
+}
 }

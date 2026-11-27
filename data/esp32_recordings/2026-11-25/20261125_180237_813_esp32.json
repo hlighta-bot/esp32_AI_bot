@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T18:02:37.813",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 60052,
+ "wav_bytes": 42618,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.33,
+ "pcm_bytes": 42574,
+ "declared_bytes": 42574,
+ "asr_text": "他就比上下雨了"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:15:30.152",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 403372,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 12.6,
+ "pcm_bytes": 403328,
+ "declared_bytes": 403328,
+ "asr_text": "你算是我接触啊你不认为是你吃饭的问题着急"
+}

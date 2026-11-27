@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T10:08:57.864",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 431980,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.5,
+ "pcm_bytes": 431936,
+ "declared_bytes": 431936,
+ "asr_text": "這就是要先進入這個角色,所以要再加上角色"
+}

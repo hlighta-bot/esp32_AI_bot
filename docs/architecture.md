@@ -501,7 +501,7 @@ class LLMRouter:
 
 | 参数 | 值 | 来源 |
 |------|-----|------|
-| 音色 | `zh-CN-XiaoxiaoNeural` | `config.py::TTS_VOICE` |
+| 音色 | `zh-CN-YunxiaNeural`（中文男声 Yunxia） | `config.py::TTS_VOICE` |
 | 语速 | `-10%` | `config.py::TTS_RATE` |
 | 音调 | `-1Hz` | `config.py::TTS_PITCH` |
 | 输出格式 | MP3 → WAV (pydub + ffmpeg) | `tts.py::_mp3_to_wav()` |

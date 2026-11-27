@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T20:47:50.081",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 64627,
+ "wav_bytes": 342380,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 10.7,
+ "pcm_bytes": 342336,
+ "declared_bytes": 342336,
+ "asr_text": "我看麥芳朗是98然后上后边一转看整个才卖1.1是吧"
+}

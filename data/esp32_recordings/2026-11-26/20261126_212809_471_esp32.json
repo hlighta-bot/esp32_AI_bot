@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:28:09.471",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63634,
+ "wav_bytes": 228844,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 7.15,
+ "pcm_bytes": 228800,
+ "declared_bytes": 228800,
+ "asr_text": "今天去上部的歌曲"
+}

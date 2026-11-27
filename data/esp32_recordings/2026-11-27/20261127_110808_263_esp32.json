@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T11:08:08.263",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58637,
+ "wav_bytes": 437356,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.67,
+ "pcm_bytes": 437312,
+ "declared_bytes": 437312,
+ "asr_text": "体验的人生父本事日本职场局会能有多礼下班前同时对你说挑开了可以拍斗"
+}

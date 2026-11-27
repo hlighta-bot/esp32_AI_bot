@@ -18,6 +18,7 @@
 // ============================================================
 
 #include "mic_uploader.h"
+#include "../op4d6c_probe.h"   // OP-4D.6C 计时插桩
 #include "protocol/frame.h"
 
 
@@ -231,6 +232,7 @@ bool MicUploader::sendRecChunk(
     size_t n,
     uint16_t flags)
 {
+    op4d6c::Scope _sc_6c_wr(op4d6c::SLOT_NET_WR);
     if (!_wifi ||
         !_wifi->isConnected()) {
 
@@ -319,6 +321,7 @@ bool MicUploader::sendRecChunk(
 void MicUploader::sendReport(
     uint32_t totalBytes)
 {
+    op4d6c::Scope _sc_6c_rep(op4d6c::SLOT_NET_WR);
     if (!_wifi ||
         !_wifi->isConnected()) {
 

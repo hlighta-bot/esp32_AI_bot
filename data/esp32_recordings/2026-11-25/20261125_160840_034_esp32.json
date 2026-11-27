@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:08:40.034",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 61160,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.91,
+ "pcm_bytes": 61116,
+ "declared_bytes": 61116,
+ "asr_text": "超越到元首郭本来看"
+}

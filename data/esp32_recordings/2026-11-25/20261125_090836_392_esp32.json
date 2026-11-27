@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T09:08:36.392",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51991,
+ "wav_bytes": 45046,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.41,
+ "pcm_bytes": 45002,
+ "declared_bytes": 45002,
+ "asr_text": "B4的魔幼雷特"
+}

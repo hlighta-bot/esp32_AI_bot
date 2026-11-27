@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:13:24.046",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 431660,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.49,
+ "pcm_bytes": 431616,
+ "declared_bytes": 431616,
+ "asr_text": "也許是Grid 和Blocker 看了很多的設定"
+}

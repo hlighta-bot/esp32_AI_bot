@@ -1,4 +1,5 @@
 #include "wifi_client.h"
+#include "../op4d6c_probe.h"   // OP-4D.6C 计时插桩
 
 #include <lwip/netdb.h>
 
@@ -301,6 +302,7 @@ bool WifiClient::tryConnectWifi()
 
 bool WifiClient::tryConnectTcp()
 {
+    op4d6c::Scope _sc_6c_conn(op4d6c::SLOT_NET_CONN);
     if (WiFi.status() != WL_CONNECTED) {
         return false;
     }

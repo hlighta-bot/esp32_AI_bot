@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:57:18.560",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 141654,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.43,
+ "pcm_bytes": 141610,
+ "declared_bytes": 141610,
+ "asr_text": "放 粮水破了 开了 含死你破了"
+}

@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:20:10.355",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63634,
+ "wav_bytes": 56556,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.77,
+ "pcm_bytes": 56512,
+ "declared_bytes": 56512,
+ "asr_text": "你也預備 進下午後"
+}

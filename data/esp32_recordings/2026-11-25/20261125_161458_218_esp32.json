@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T16:14:58.218",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 29046,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 0.91,
+ "pcm_bytes": 29002,
+ "declared_bytes": 29002,
+ "asr_text": "你打電話"
+}

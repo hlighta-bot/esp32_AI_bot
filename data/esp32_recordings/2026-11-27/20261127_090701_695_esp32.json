@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T09:07:01.695",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 162668,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 5.08,
+ "pcm_bytes": 162624,
+ "declared_bytes": 162624,
+ "asr_text": "我明天要去藤子了去參加收民會"
+}

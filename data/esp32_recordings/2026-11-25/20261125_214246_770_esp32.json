@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T21:42:46.770",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58960,
+ "wav_bytes": 245868,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 7.68,
+ "pcm_bytes": 245824,
+ "declared_bytes": 245824,
+ "asr_text": "你是不是要去哪"
+}

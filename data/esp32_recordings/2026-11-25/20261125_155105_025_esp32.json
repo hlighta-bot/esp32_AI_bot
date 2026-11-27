@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-25T15:51:05.025",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 55912,
+ "wav_bytes": 50628,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 1.58,
+ "pcm_bytes": 50584,
+ "declared_bytes": 50584,
+ "asr_text": "开不开心理事"
+}

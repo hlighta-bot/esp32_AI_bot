@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:21:59.981",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 63634,
+ "wav_bytes": 349804,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 10.93,
+ "pcm_bytes": 349760,
+ "declared_bytes": 349760,
+ "asr_text": "我也是所有的,我第一个,里面梦都里梦都,你真的一天赶紧过来,是吗?"
+}

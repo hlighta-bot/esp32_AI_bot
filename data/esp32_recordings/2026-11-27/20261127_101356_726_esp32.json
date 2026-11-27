@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-27T10:13:56.726",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 53906,
+ "wav_bytes": 430444,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 13.45,
+ "pcm_bytes": 430400,
+ "declared_bytes": 430400,
+ "asr_text": "我沒吃牛腦,沒吃牛腦"
+}

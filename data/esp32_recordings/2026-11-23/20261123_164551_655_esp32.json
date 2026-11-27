@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-23T16:45:51.655",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 58976,
+ "wav_bytes": 131118,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.1,
+ "pcm_bytes": 131074,
+ "declared_bytes": 131074,
+ "asr_text": "(在晚上睡覺)"
+}

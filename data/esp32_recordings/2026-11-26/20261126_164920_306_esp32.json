@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T16:49:20.306",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 54699,
+ "wav_bytes": 1780844,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 55.65,
+ "pcm_bytes": 1780800,
+ "declared_bytes": 1780800,
+ "asr_text": "你不害羞的"
+}

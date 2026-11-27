@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T21:57:24.396",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 197868,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 6.18,
+ "pcm_bytes": 197824,
+ "declared_bytes": 197824,
+ "asr_text": "这个人真三人老大人打炒"
+}

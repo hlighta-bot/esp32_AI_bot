@@ -1,0 +1,13 @@
+{
+ "saved_at": "2026-11-26T22:14:00.436",
+ "source": "esp32",
+ "client_ip": "172.25.208.1",
+ "client_port": 51878,
+ "wav_bytes": 159468,
+ "sample_rate": 16000,
+ "channels": 1,
+ "duration_s": 4.98,
+ "pcm_bytes": 159424,
+ "declared_bytes": 159424,
+ "asr_text": "我可以把他们认识得怎么就OK"
+}
